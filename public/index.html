@@ -1,0 +1,864 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Pace3 — Running Tracker by Ir III Runners</title>
+<meta name="description" content="Pace3 Running Tracker by Ir III Runners. TRAIN. TRACK. TRANSFORM.">
+<meta name="theme-color" content="#0B0B0C">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Pace3">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<link rel="icon" type="image/svg+xml" href="/icons/icon.svg"><link rel="icon" type="image/png" sizes="192x192" href="/icons/icon-192.png">
+<style>
+@font-face{font-family:P3Disp;src:url(/fonts/InterDisplay-Black.otf) format("opentype");font-weight:100 900;font-display:swap}
+:root{--bk:#0B0B0C;--bk2:#17181A;--bk3:#2A2B2E;--wh:#fff;--bg:#F2F2F0;--or:#FF5A1F;--or2:#FF8A57;--ln:#DEDEDA;--mut:#76767A;--ok:#17A34A;
+  --f:"Inter","Segoe UI",system-ui,-apple-system,sans-serif;--d:"P3Disp","Inter","Segoe UI",system-ui,sans-serif;--ez:cubic-bezier(.2,.8,.2,1);--hdr:60px}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--bk);font:500 15px/1.5 var(--f);overflow-x:hidden}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer}
+[hidden]{display:none!important}
+.disp{font-family:var(--d);font-style:italic;font-weight:900;text-transform:uppercase;letter-spacing:-.02em;line-height:.92}
+.wrap{width:min(1180px,100% - 40px);margin:0 auto}
+:focus-visible{outline:3px solid var(--or);outline-offset:2px}
+
+/* ---------- Intro ---------- */
+#intro{position:fixed;inset:0;z-index:100;background:var(--bk);color:#fff;display:grid;place-items:center;clip-path:inset(0 0 0 0);transition:clip-path .8s var(--ez)}
+#intro.out{clip-path:inset(0 0 100% 0)}
+#intro .ln{overflow:hidden;display:block;padding:.04em 0}
+#intro .w{display:block;font:900 clamp(46px,9.6vw,148px)/.95 var(--d);font-style:italic;text-transform:uppercase;letter-spacing:-.03em;transform:translateX(-110%) skewX(-12deg);animation:introWord .7s var(--ez) forwards}
+#intro .ln:nth-child(1) .w{animation-delay:3.2s}#intro .ln:nth-child(2) .w{animation-delay:3.5s}#intro .ln:nth-child(3) .w{animation-delay:3.8s;color:var(--or)}
+#intro .isil{position:absolute;right:clamp(0px,2vw,40px);bottom:0;height:min(60vh,560px);aspect-ratio:4/5;opacity:0;transform:translateY(40px);animation:isilIn 1s var(--ez) 3.4s forwards}
+#intro .islab{position:absolute;left:8%;right:-6%;bottom:0;height:62%;background:var(--or);clip-path:polygon(18% 0,100% 0,100% 100%,0 100%);opacity:.9}
+#intro .iph{position:absolute;inset:0;clip-path:polygon(18% 0,100% 0,100% 100%,0 100%);overflow:hidden;background:var(--or)}
+#intro .iph img{animation:kbi 7s ease-out 3.4s both;position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 20%;filter:grayscale(1) contrast(1.9) brightness(1.05);mix-blend-mode:multiply}
+#intro .iph svg{display:none;position:absolute;left:12%;top:8%;width:76%;height:84%;overflow:visible}
+#intro .iph.nf{background:transparent}#intro .iph.nf img{display:none}#intro .iph.nf svg{display:block}
+#intro .isil:has(.nf) .islab{height:100%;left:0;right:0}#intro .iph.nf .rn{stroke:var(--bk)}
+#intro .rn{fill:none;stroke:var(--or);stroke-width:9;stroke-linecap:round;stroke-linejoin:round}
+#intro .l1,#intro .l2,#intro .a1,#intro .a2{transform-box:fill-box;animation:strideA .6s ease-in-out infinite alternate}
+#intro .l2,#intro .a1{animation-direction:alternate-reverse}#intro .l1,#intro .l2{transform-origin:50% 0}#intro .a1,#intro .a2{transform-origin:0 0}
+#intro>div:nth-of-type(2){position:relative;z-index:2;justify-self:start;margin-left:clamp(20px,6vw,100px)}
+#intro .iq{position:absolute;z-index:3;left:clamp(20px,6vw,100px);bottom:12vh;margin:0;max-width:min(520px,86vw);padding-left:16px;border-left:4px solid var(--or);font:800 clamp(17px,2.2vw,26px)/1.25 var(--f);font-style:italic;opacity:0;transform:translateX(-14px);animation:fadeR .8s var(--ez) 4.5s forwards}
+#intro .iq cite{display:block;margin-top:6px;font-style:normal;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--or);font-weight:800}
+@keyframes kbi{from{transform:scale(1.14)}to{transform:scale(1)}}
+@keyframes isilIn{to{opacity:1;transform:none}}
+#intro .bar{position:absolute;left:0;bottom:0;height:6px;background:var(--or);width:100%;transform-origin:left;transform:scaleX(0);animation:introBar 6.2s linear .1s forwards}
+#intro .i1{position:absolute;inset:0;z-index:4;display:grid;place-content:center;justify-items:start;padding:0 clamp(20px,6vw,100px);animation:i1out .45s var(--ez) 2.7s forwards}
+#intro .i1 b{font:900 clamp(78px,20vw,270px)/.9 var(--d);font-style:italic;letter-spacing:-.04em;text-transform:uppercase;opacity:0;transform:translateX(-40px) skewX(-12deg);animation:i1in .8s var(--ez) .1s forwards}
+#intro .i1 b i{color:var(--or);font-style:inherit}
+#intro .i1 span{margin-top:16px;display:flex;align-items:center;gap:16px;font:800 clamp(14px,2.5vw,30px) var(--f);letter-spacing:.3em;text-transform:uppercase;opacity:0;animation:fadeR .7s var(--ez) .7s forwards}
+#intro .i1 span::before{content:"";width:60px;height:4px;background:var(--or);transform:skewX(-30deg)}
+@keyframes i1in{to{opacity:1;transform:none}}
+@keyframes i1out{to{opacity:0;transform:translateX(70px) skewX(-6deg);visibility:hidden}}
+#intro button{position:absolute;right:20px;bottom:24px;background:none;border:1.5px solid #ffffff55;color:#fff;border-radius:99px;padding:8px 18px;font-weight:700;font-size:13px;letter-spacing:.06em;text-transform:uppercase}
+@keyframes introWord{to{transform:translateX(0) skewX(0)}}
+@keyframes introBar{to{transform:scaleX(1)}}
+
+/* ---------- Header ---------- */
+.hdr{position:sticky;top:0;z-index:50;background:var(--bk);color:#fff;height:var(--hdr);border-bottom:3px solid var(--or)}
+.hdr .wrap{height:100%;display:flex;align-items:center;gap:22px}
+.logo{display:flex;align-items:baseline;gap:10px;color:#fff;text-decoration:none;white-space:nowrap}
+.logo b{font:900 28px/1 var(--d);font-style:italic;letter-spacing:-.03em}.logo b i{color:var(--or);font-style:inherit}
+.logo small{font-size:10.5px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:#ffffff99}
+.dnav{display:flex;gap:4px;margin-left:auto}
+.dnav button{position:relative;background:none;border:0;color:#ffffffb3;padding:10px 14px;font-weight:800;font-size:12.5px;letter-spacing:.12em;text-transform:uppercase;transition:color .2s}
+.dnav button::after{content:"";position:absolute;left:12px;right:12px;bottom:3px;height:3px;background:var(--or);transform:scaleX(0) skewX(-30deg);transform-origin:left;transition:transform .35s var(--ez)}
+.dnav button:hover,.dnav button[aria-current=page]{color:#fff}
+.dnav button:hover::after,.dnav button[aria-current=page]::after{transform:scaleX(1) skewX(-30deg)}
+.hact{display:flex;gap:8px;align-items:center}
+.btn .sm-t{display:none}
+.btn{display:inline-flex;align-items:center;gap:8px;background:var(--or);color:var(--bk);border:0;border-radius:3px;padding:10px 18px;font-weight:800;font-size:12.5px;letter-spacing:.08em;text-transform:uppercase;text-decoration:none;transform:skewX(-10deg);transition:transform .2s var(--ez),background .2s}
+.btn>span{display:inline-block;transform:skewX(10deg)}
+.btn:hover{transform:skewX(-10deg) translateY(-2px);background:var(--or2)}
+.btn:disabled{opacity:.5;cursor:default;transform:skewX(-10deg)}
+.btn.dk{background:var(--bk);color:#fff}.btn.dk:hover{background:var(--bk3)}
+.btn.ol{background:transparent;color:inherit;box-shadow:inset 0 0 0 2px currentColor}
+.icb{width:40px;height:40px;display:grid;place-items:center;background:none;border:1.5px solid #ffffff44;border-radius:50%;color:#fff;position:relative}
+.icb svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.icb.on{background:var(--or);border-color:var(--or);color:var(--bk)}
+.msgbar{background:var(--or);color:var(--bk);font-weight:700;text-align:center;padding:10px 16px;display:none}
+
+/* ---------- Views & wipe ---------- */
+.view{animation:viewIn .6s var(--ez) both}
+@keyframes viewIn{from{opacity:0;transform:translateY(16px)}}
+#wipe{position:fixed;inset:0;z-index:80;pointer-events:none;background:var(--or);visibility:hidden;transform:translateX(-140%) skewX(-14deg)}
+#wipe.go{visibility:visible;animation:wipe .62s cubic-bezier(.7,0,.3,1) forwards}
+@keyframes wipe{0%{transform:translateX(-140%) skewX(-14deg)}45%,55%{transform:translateX(0) skewX(-14deg)}100%{transform:translateX(140%) skewX(-14deg)}}
+.rv{opacity:0;transform:translateY(24px);transition:opacity .6s var(--ez),transform .6s var(--ez);transition-delay:calc(var(--i,0)*70ms)}
+.rv.in{opacity:1;transform:none}
+
+/* ---------- Hero ---------- */
+.hero{position:relative;background:var(--bk);color:#fff;overflow:hidden;isolation:isolate}
+.hero::before{content:"";position:absolute;inset:0;z-index:-2;background:radial-gradient(900px 500px at 78% 40%,#2a1a12 0,transparent 70%),repeating-linear-gradient(115deg,transparent 0 46px,#ffffff06 46px 47px)}
+.streaks{position:absolute;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
+.streaks i{position:absolute;left:0;height:2px;border-radius:2px;background:linear-gradient(90deg,transparent,var(--or) 70%,#fff);opacity:0;transform:translateX(-30vw)}
+.ready .streaks i{animation:streak var(--t) linear var(--dl) infinite}
+@keyframes streak{0%{transform:translateX(-30vw);opacity:0}8%{opacity:var(--o)}60%{opacity:var(--o)}100%{transform:translateX(130vw);opacity:0}}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) 168px;gap:26px;align-items:center;padding:20px 0 24px}
+.kick{display:inline-flex;align-items:center;gap:10px;font-size:11.5px;font-weight:800;letter-spacing:.2em;text-transform:uppercase;color:#ffffffb8;margin-bottom:8px}
+.kick::before{content:"";width:34px;height:3px;background:var(--or);transform:skewX(-30deg)}
+.hero h1{margin:0;font-size:clamp(26px,4.4vw,58px)}
+.hero h1 .ln{display:inline-block;vertical-align:top;overflow:hidden;padding:.05em .1em .06em 0;margin-right:.14em}
+.hero h1 .w{display:block;transform:translateY(110%) skewY(6deg)}
+.ready .hero h1 .w{animation:lineUp .9s var(--ez) forwards;animation-delay:calc(var(--k)*140ms + 150ms)}
+.hero h1 .ln:nth-child(3) .w{color:var(--or)}
+@keyframes lineUp{to{transform:none}}
+@keyframes fadeR{to{opacity:1;transform:none}}
+.evs{margin:14px 0 0;max-width:720px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 10px}.evs>.evh{grid-column:1/-1}
+.evh{display:flex;align-items:center;gap:10px;font-size:11px;font-weight:800;letter-spacing:.2em;text-transform:uppercase;color:#ffffffaa;opacity:0}
+.evh i{width:9px;height:9px;border-radius:50%;background:var(--or);animation:dotp 1.6s ease-out infinite}
+@keyframes dotp{0%{box-shadow:0 0 0 0 #FF5A1F99}100%{box-shadow:0 0 0 10px #FF5A1F00}}
+.ev{position:relative;display:flex;align-items:center;gap:16px;padding:8px 14px 8px 8px;background:#ffffff0d;border-left:4px solid var(--or);overflow:hidden;opacity:0;transform:translateX(-16px)}
+.ready .evh{animation:fadeR .7s var(--ez) 1s forwards}
+.ready .ev{animation:fadeR .8s var(--ez) calc(1.1s + var(--e)*.18s) forwards,evfloat 6s ease-in-out calc(2.2s + var(--e)*.9s) infinite}
+.evmore{display:grid;grid-template-rows:0fr;transition:grid-template-rows .55s var(--ez)}.evmore.open{grid-template-rows:1fr}
+.evmore{grid-column:1/-1}.evmore>div{overflow:hidden;min-height:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 10px}.evmore .ev{margin-top:8px}
+.evmore .ev{transition:opacity .4s}.evmore:not(.open) .ev{opacity:0!important}
+.evbtn{grid-column:1/-1;justify-self:start;display:inline-flex;align-items:center;gap:10px;background:none;border:0;color:#fff;font-size:11.5px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;padding:6px 0;opacity:0}
+.ready .evbtn{animation:fadeR .7s var(--ez) 1.6s forwards}
+.evbtn::before{content:"";width:26px;height:2px;background:var(--or);transition:width .3s var(--ez)}.evbtn:hover::before{width:40px}
+.evbtn svg{width:14px;height:14px;fill:none;stroke:var(--or);stroke-width:3;stroke-linecap:round;stroke-linejoin:round;transition:transform .4s var(--ez)}.evbtn[aria-expanded=true] svg{transform:rotate(180deg)}
+@keyframes evfloat{50%{transform:translateY(-3px)}}
+.ev::after{content:"";position:absolute;top:0;bottom:0;width:30%;left:-40%;background:linear-gradient(100deg,transparent,#ffffff1c,transparent);transform:skewX(-18deg);animation:sheen2 7s ease-in-out calc(2.6s + var(--e)*1.6s) infinite}
+@keyframes sheen2{0%{left:-40%}35%,100%{left:140%}}
+.evd{flex:none;min-width:64px;text-align:center;background:var(--or);color:var(--bk);padding:6px 8px;transform:skewX(-10deg)}
+.evd>*{display:block;transform:skewX(10deg)}.evd b{font:900 20px/1 var(--d);font-style:italic}.evd span{font-size:9.5px;font-weight:800;letter-spacing:.12em;text-transform:uppercase}
+.evn strong{display:block;font:900 clamp(16px,1.8vw,21px)/1 var(--d);font-style:italic;text-transform:uppercase;letter-spacing:-.01em}
+.evn small{display:block;margin-top:3px;font-size:10.5px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--or)}
+.scue{margin-top:34px;display:inline-flex;align-items:center;gap:12px;font-size:11.5px;font-weight:800;letter-spacing:.2em;text-transform:uppercase;color:#ffffff99;background:none;border:0;padding:0;opacity:0}
+.ready .scue{animation:fadeR .8s var(--ez) 1.4s forwards}
+.scue i{width:22px;height:34px;border:2px solid #ffffff66;border-radius:12px;position:relative}
+.scue i::after{content:"";position:absolute;left:50%;top:6px;width:4px;height:7px;margin-left:-2px;border-radius:3px;background:var(--or);animation:wheel 1.6s ease-in-out infinite}
+@keyframes wheel{0%{opacity:0;transform:translateY(0)}30%{opacity:1}100%{opacity:0;transform:translateY(12px)}}
+/* foto */
+.ph{position:relative;aspect-ratio:4/5;width:100%;justify-self:end;max-width:168px;clip-path:inset(0 100% 0 0);--px:0;--py:0}
+.ready .ph{animation:phReveal 1.2s cubic-bezier(.7,0,.2,1) .5s forwards}
+@keyframes phReveal{to{clip-path:inset(0 0 0 0)}}
+.ph .slab{position:absolute;left:-14px;bottom:-14px;width:78%;height:78%;background:var(--or);transform:translate(calc(var(--px)*-10px),calc(var(--py)*-8px));z-index:-1;transition:transform .25s ease-out}
+.phin{position:absolute;inset:0;overflow:hidden;background:#1b1b1d;clip-path:polygon(16% 0,100% 0,100% 100%,0 100%)}
+.phin img{position:absolute;inset:-4%;width:108%;height:108%;object-fit:cover;object-position:50% 20%;filter:grayscale(1) contrast(1.15) brightness(.95);animation:kb 18s ease-in-out infinite alternate;transform:translate(calc(var(--px)*8px),calc(var(--py)*6px)) scale(1.04)}
+@keyframes kb{from{scale:1.06;translate:0 0}to{scale:1;translate:-1.5% 1%}}
+.phin::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(200deg,transparent 40%,#FF5A1F88 100%);mix-blend-mode:multiply}
+.phin::after{content:"";position:absolute;top:0;bottom:0;width:36%;left:-50%;z-index:2;background:linear-gradient(100deg,transparent,#ffffff30,transparent);transform:skewX(-18deg);animation:sheen 6s ease-in-out 2.4s infinite}
+@keyframes sheen{0%{left:-50%}40%,100%{left:130%}}
+.fb{position:absolute;inset:0;display:none;place-items:center;z-index:1}
+.ph.nophoto .fb{display:grid}.ph.nophoto img{display:none}
+.fb svg{width:76%;overflow:visible}
+.fb .rn{fill:none;stroke:var(--or);stroke-width:7;stroke-linecap:round;stroke-linejoin:round}
+.fb .l1,.fb .l2,.fb .a1,.fb .a2{transform-box:fill-box;animation:strideA .6s ease-in-out infinite alternate}
+.fb .l2,.fb .a1{animation-direction:alternate-reverse}
+.fb .l1,.fb .l2{transform-origin:50% 0}.fb .a1,.fb .a2{transform-origin:0 0}
+@keyframes strideA{from{transform:rotate(-26deg)}to{transform:rotate(26deg)}}
+.ph .cap{display:none;position:absolute;left:22px;bottom:16px;z-index:3;font-size:10.5px;font-weight:800;letter-spacing:.2em;text-transform:uppercase;color:#fff}
+.ph .cap::before{content:"";display:inline-block;width:20px;height:3px;background:var(--or);margin-right:8px;vertical-align:middle;transform:skewX(-30deg)}
+
+/* ---------- Ticker ---------- */
+.tick{background:var(--or);color:var(--bk);overflow:hidden;white-space:nowrap;border-block:3px solid var(--bk)}
+.tick div{display:inline-flex;animation:mq 26s linear infinite;will-change:transform}
+.tick span{font:900 clamp(18px,2.4vw,26px)/1 var(--d);font-style:italic;text-transform:uppercase;letter-spacing:-.01em;padding:12px 26px;display:flex;align-items:center;gap:26px}
+.tick span::after{content:"";width:12px;height:12px;background:var(--bk);transform:skewX(-20deg)}
+@keyframes mq{to{transform:translateX(-50%)}}
+
+/* ---------- Minggu ini ---------- */
+.wk{background:#fff;padding:26px 0 56px;scroll-margin-top:60px}
+.sh{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:26px}
+.sh h2{margin:0;font-size:clamp(28px,3.8vw,46px)}.sh h2 em{color:var(--or);font-style:inherit}
+.sh .meta{font-size:13px;color:var(--mut);font-weight:600;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.days{display:flex;gap:5px;margin:0 0 18px}
+.days span{flex:1;height:30px;background:var(--bg);display:grid;place-items:center;font-size:10.5px;font-weight:800;letter-spacing:.12em;color:var(--mut);text-transform:uppercase;transform:skewX(-18deg)}
+.days span b{transform:skewX(18deg);font-weight:800}
+.days span.past{background:var(--bk);color:#fff}
+.days span.now{background:var(--or);color:var(--bk);animation:pulse 1.8s ease-in-out infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 4px #FF5A1F44}}
+.team{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:30px;align-items:center;margin-bottom:26px;padding-bottom:22px;border-bottom:2px solid var(--bk)}
+.tnum{font:900 clamp(46px,6.6vw,88px)/.86 var(--d);font-style:italic;letter-spacing:-.045em}
+.tnum small{font-size:.34em;letter-spacing:-.01em;color:var(--mut);margin-left:.18em}
+.tnum .of{color:var(--mut)}
+.tlab{font-size:12px;font-weight:800;letter-spacing:.2em;text-transform:uppercase;color:var(--mut);margin-bottom:14px}
+.tstats{display:flex;flex-wrap:wrap;gap:10px 28px;margin-top:14px}
+.tstats div{min-width:110px}.tstats b{display:block;font:900 24px/1 var(--d);font-style:italic}.tstats span{font-size:11.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--mut)}
+.ring{width:clamp(100px,11vw,134px);aspect-ratio:1;position:relative}
+.ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.ring circle{fill:none;stroke-width:12}
+.ring .tk{stroke:var(--bg)}.ring .vl{stroke:var(--or);stroke-linecap:butt;stroke-dasharray:0 100;transition:stroke-dasharray 1.6s var(--ez) .2s}
+.in .ring .vl,.ring.in .vl{stroke-dasharray:var(--p) 100}
+.ring .pc{position:absolute;inset:0;display:grid;place-content:center;text-align:center}
+.ring .pc b{font:900 clamp(22px,2.8vw,32px)/1 var(--d);font-style:italic}.ring .pc span{font-size:9px;font-weight:800;letter-spacing:.18em;text-transform:uppercase;color:var(--mut)}
+.lanes{display:grid;gap:0}
+.lane{display:grid;grid-template-columns:54px minmax(0,1fr) auto;gap:4px 18px;align-items:center;padding:20px 0;border-bottom:1px solid var(--ln)}
+.lane .rk{grid-row:1/3;font:900 38px/1 var(--d);font-style:italic;color:var(--ln)}
+.lane .nm{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;font:800 clamp(18px,2.2vw,24px)/1.1 var(--f);min-width:0}
+.lane .nm>span:first-child{overflow-wrap:anywhere}
+.chip{display:inline-flex;align-items:center;gap:6px;font-size:10.5px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;padding:4px 10px;background:var(--bg);color:var(--bk);transform:skewX(-12deg)}
+.chip>*{transform:skewX(12deg)}
+.chip.done{background:var(--bk);color:var(--or)}.chip.ahead{background:#DDF5E5;color:#0B6B31}.chip.on{background:#FFF0E8;color:#B33A0B}.chip.behind{background:var(--or);color:var(--bk)}.chip.none{color:var(--mut)}
+.lane .val{grid-row:1;grid-column:3;text-align:right;font:900 clamp(34px,5vw,56px)/1 var(--d);font-style:italic;letter-spacing:-.03em;white-space:nowrap}
+.lane .val small{font:800 clamp(14px,1.8vw,19px) var(--f);font-style:normal;letter-spacing:0;color:var(--mut);margin-left:6px}
+.lane .val small.tg{color:var(--bk)}
+.lane .trk{grid-column:2/4;grid-row:2;margin-top:10px;position:relative}
+.lane .note{grid-column:2/4;font-size:13px;color:var(--mut);font-weight:600;margin-top:8px}.lane .note b{color:var(--bk)}
+.track{position:relative;height:16px;background:var(--bg);transform:skewX(-18deg);overflow:visible}
+.fill{position:absolute;left:0;top:0;bottom:0;width:0;background:var(--or);transition:width 1.4s var(--ez);transition-delay:calc(var(--i,0)*80ms + 200ms);overflow:hidden}
+.fill::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,#ffffff55 0 7px,transparent 7px 16px);background-size:32px 100%;animation:stripe 1.1s linear infinite}
+@keyframes stripe{to{background-position:32px 0}}
+.in .fill,.fill.in{width:var(--w)}
+.fill.dn{background:var(--bk)}.fill.dn::after{background:repeating-linear-gradient(90deg,#FF5A1F 0 7px,transparent 7px 16px);background-size:32px 100%}
+.fill.gh{background:#B9B9B5}
+.mk{position:absolute;top:-6px;bottom:-6px;width:3px;background:var(--bk);left:var(--m)}
+.mk.exp{background:transparent;border-left:3px dotted var(--bk);width:0}
+.mk b{position:absolute;bottom:calc(100% + 2px);left:50%;transform:translateX(-50%) skewX(18deg);font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;font-weight:800;white-space:nowrap;color:var(--mut)}
+.lgd{display:flex;gap:18px;flex-wrap:wrap;font-size:11.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--mut);margin:14px 0 4px}
+.lgd i{display:inline-block;width:18px;height:8px;margin-right:6px;vertical-align:middle}
+.empty{padding:50px 0;text-align:center;color:var(--mut);font-weight:600}
+
+/* ---------- Individu ---------- */
+.page{padding:44px 0 70px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,350px),1fr));gap:22px}
+.pcard{position:relative;background:var(--bk);color:#fff;padding:24px 22px 22px;clip-path:polygon(0 0,calc(100% - 30px) 0,100% 30px,100% 100%,0 100%);transition:transform .3s var(--ez)}
+.pcard:hover{transform:translateY(-5px)}
+.pcard::after{content:"";position:absolute;top:0;right:0;width:30px;height:30px;background:var(--or);clip-path:polygon(0 0,100% 100%,0 100%)}
+.ph2{display:flex;align-items:center;gap:12px;margin-bottom:18px;padding-right:20px}
+.av{flex:none;width:44px;height:44px;display:grid;place-items:center;background:var(--or);color:var(--bk);font:900 22px var(--d);font-style:italic;transform:skewX(-10deg)}
+.av>*{transform:skewX(10deg)}
+.ph2 .n{font:800 19px/1.15 var(--f);min-width:0;overflow-wrap:anywhere}.ph2 small{display:block;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#ffffff88;margin-top:2px}
+.warn{color:var(--or)}
+.pmain{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.pmain .bg{font:900 clamp(44px,5vw,60px)/.9 var(--d);font-style:italic;letter-spacing:-.03em}.pmain .bg small{display:block;font:700 12px var(--f);font-style:normal;letter-spacing:.14em;text-transform:uppercase;color:#ffffff99;margin-top:8px}
+.rg{width:92px;height:92px;position:relative;flex:none}.rg svg{width:100%;height:100%;transform:rotate(-90deg)}.rg circle{fill:none;stroke-width:9}.rg .tk{stroke:#ffffff1f}.rg .vl{stroke:var(--or);stroke-dasharray:0 100;transition:stroke-dasharray 1.4s var(--ez) .2s}
+.in .rg .vl{stroke-dasharray:var(--p) 100}
+.rg b{position:absolute;inset:0;display:grid;place-items:center;font:900 20px var(--d);font-style:italic}
+.cnote{margin:14px 0 0;padding:10px 12px;background:#ffffff0f;border-left:3px solid var(--or);font-size:13px;color:#ffffffcc}.cnote b{color:var(--or);font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;margin-right:6px}
+.sect{margin-top:20px;padding-top:16px;border-top:1px solid #ffffff1f}
+.sect h4{margin:0 0 12px;font-size:10.5px;font-weight:800;letter-spacing:.2em;text-transform:uppercase;color:#ffffff88;display:flex;justify-content:space-between}
+.wchart{position:relative;height:96px;display:flex;align-items:flex-end;gap:6px;padding-bottom:16px}
+.wc{flex:1;position:relative;height:100%;display:flex;align-items:flex-end}
+.wc i{display:block;width:100%;background:#ffffff40;height:var(--h);transform:scaleY(0);transform-origin:bottom;transition:transform .9s var(--ez);transition-delay:calc(var(--j)*70ms + 300ms);min-height:2px}
+.wc i.hit{background:#fff}.wc i.cur{background:var(--or)}
+.in .wc i{transform:none}
+.wc span{position:absolute;left:0;right:0;bottom:-16px;text-align:center;font-size:9.5px;color:#ffffff77;font-weight:700}
+.wtg{position:absolute;left:0;right:0;bottom:calc(16px + var(--b));border-top:2px dashed var(--or);pointer-events:none}
+.wtg::after{content:"target";position:absolute;right:0;top:-15px;font-size:9px;letter-spacing:.14em;text-transform:uppercase;color:var(--or);font-weight:800}
+.tape{position:relative;height:6px;background:#ffffff26;margin:26px 0 22px}
+.tape::before{content:"";position:absolute;inset:-4px 0;background:repeating-linear-gradient(90deg,#ffffff55 0 1px,transparent 1px calc(100%/5));background-size:100% 100%;opacity:.7}
+.tape .pin{position:absolute;top:-4px;left:0;width:0;height:0;border-left:7px solid transparent;border-right:7px solid transparent;border-top:11px solid var(--or);margin-left:-7px;transform:translateX(0);transition:left 1.3s var(--ez) .3s}
+.in .tape .pin{left:var(--v)}
+.tape .pv{position:absolute;top:-30px;left:0;transform:translateX(-50%);font:900 14px var(--d);font-style:italic;white-space:nowrap;transition:left 1.3s var(--ez) .3s}.in .tape .pv{left:var(--v)}
+.tapel{display:flex;justify-content:space-between;font-size:9.5px;color:#ffffff66;font-weight:700;margin:-14px 0 14px}
+.trow{display:flex;align-items:center;gap:10px;font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#ffffffaa}
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:14px 10px;margin-top:4px}
+.stats div{font-size:10.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#ffffff88}.stats b{display:block;font:900 24px/1.1 var(--d);font-style:italic;color:#fff;letter-spacing:0;text-transform:none;margin-top:2px}
+
+
+/* ---------- Breakdown harian ---------- */
+.brk{grid-column:2/4;justify-self:start;margin-top:10px;display:inline-flex;align-items:center;gap:10px;background:none;border:0;padding:6px 0;font-size:11.5px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--bk)}
+.brk::before{content:"";width:22px;height:3px;background:var(--or);transform:skewX(-30deg);transition:width .3s var(--ez)}.brk:hover::before{width:36px}
+.brk svg{width:14px;height:14px;fill:none;stroke:var(--or);stroke-width:3;stroke-linecap:round;stroke-linejoin:round;transition:transform .4s var(--ez)}.brk[aria-expanded=true] svg{transform:rotate(180deg)}
+.brkbox{grid-column:2/4;display:grid;grid-template-rows:0fr;transition:grid-template-rows .55s var(--ez)}.brkbox.open{grid-template-rows:1fr}.brkbox>div{overflow:hidden;min-height:0}
+.brksum{display:flex;flex-wrap:wrap;gap:6px 22px;margin:12px 0 12px;font-size:12.5px;font-weight:700;color:var(--mut)}.brksum b{color:var(--bk)}
+.brkgrid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;padding-bottom:6px}
+.dcell{background:var(--bg);padding:10px 9px 10px;display:flex;flex-direction:column;gap:6px;min-width:0;position:relative;border-top:3px solid var(--ln)}
+.dcell.today{border-top-color:var(--or);background:#FFF4EE}
+.dh{display:flex;justify-content:space-between;align-items:baseline;font-size:10.5px;font-weight:800;letter-spacing:.12em;text-transform:uppercase}.dh span{color:var(--mut);letter-spacing:0}
+.tp{align-self:flex-start;font-size:10px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;padding:3px 8px;background:#fff;color:var(--bk);transform:skewX(-10deg)}
+.tp.tempo{background:var(--or);color:var(--bk)}.tp.int{background:var(--bk);color:#fff}.tp.long{background:var(--bk);color:var(--or)}.tp.cross{background:#fff;color:var(--mut);box-shadow:inset 0 0 0 1.5px var(--ln)}.tp.rest{background:transparent;color:var(--mut);box-shadow:inset 0 0 0 1.5px var(--ln)}
+.dp{font:900 15px/1.1 var(--d);font-style:italic}.dn{font-size:11.5px;color:var(--mut);font-weight:600;line-height:1.3;overflow-wrap:anywhere}
+.da{margin-top:auto;font-size:11px;font-weight:700;color:var(--mut)}.da b{font:900 17px var(--d);font-style:italic;color:var(--bk)}.da em{display:block;font-style:normal;font-size:10px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;min-height:1em}
+.da.ok em{color:var(--ok)}.da.miss em{color:var(--or)}.da.td em{color:var(--bk)}
+.dbar{display:block;height:5px;background:#fff;overflow:hidden}.dbar u{display:block;height:100%;width:0;background:var(--or);text-decoration:none;transition:width 1s var(--ez)}.in .dbar u{width:var(--w)}.da.ok~.dbar u{background:var(--bk)}
+.cwrap{background:#fff;border-left:6px solid var(--or)}
+.plan{border-top:1px solid var(--ln);padding:0 20px}.plan summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:10px;padding:14px 0;font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase}
+.plan summary::-webkit-details-marker{display:none}.plan summary::after{content:"+";margin-left:14px;font:900 20px var(--d);color:var(--or)}.plan[open] summary::after{content:"–"}
+.ptabs{display:flex;gap:6px;margin-bottom:12px}.ptabs button{background:var(--bg);border:0;padding:8px 14px;font-size:11.5px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;transform:skewX(-10deg)}.ptabs button[aria-pressed=true]{background:var(--bk);color:#fff}
+.pweek[hidden]{display:none}
+.pday{display:grid;grid-template-columns:62px minmax(0,1.1fr) 84px 96px minmax(0,1.4fr);gap:8px;align-items:center;margin-bottom:8px}
+.pday>b{font-size:13px;font-weight:800}.pday>b small{display:block;color:var(--mut);font-size:11px;font-weight:600}
+.pday select,.pday input{width:100%;background:#fff;border:2px solid var(--ln);padding:9px 10px;font-weight:600;border-radius:0;color:var(--bk)}.pday select:focus,.pday input:focus{border-color:var(--or);outline:0}
+.pfoot{display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding:10px 0 18px}.pfoot .tot{margin-right:auto;font-size:13px;font-weight:700;color:var(--mut)}.pfoot .tot b{color:var(--bk);font:900 20px var(--d);font-style:italic}
+.pfoot .sg{background:var(--bg);border:0;font-weight:800;font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;padding:12px 14px}
+.pfoot .btn{padding:12px 16px}
+@media (max-width:900px){.brkgrid{grid-template-columns:1fr}.dcell{display:grid;grid-template-columns:62px minmax(0,1fr) auto;gap:2px 12px;align-items:center;border-top:0;border-left:3px solid var(--ln)}.dcell.today{border-left-color:var(--or)}.dh{grid-row:1/4;flex-direction:column;gap:2px}.dcell .tp,.dcell .dp,.dcell .dn{grid-column:2}.dcell .da{grid-column:3;grid-row:1/4;text-align:right;margin:0}.dcell .dbar{grid-column:2/4}
+  .pday{grid-template-columns:48px minmax(0,1fr) minmax(0,1fr);gap:6px 8px;padding-bottom:10px;border-bottom:1px solid var(--ln);margin-bottom:10px}.pday>b{grid-row:1/4}.pday select{grid-column:2/4}.pday .pk{grid-column:2}.pday .pp{grid-column:3}.pday .pn{grid-column:2/4}}
+
+
+.sech{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:6px 14px;margin:6px 0 4px;padding-bottom:10px;border-bottom:3px solid var(--bk)}
+.sech h3{margin:0;font-size:clamp(24px,3.2vw,38px)}.sech h3 em{color:var(--or);font-style:inherit}.sech span{font-size:12.5px;font-weight:600;color:var(--mut)}
+.lane.mile{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 14px;align-items:end;padding:16px 0 0;border:0;margin-top:6px;border-top:1px dashed var(--ln)}
+.lane.mile .ml{grid-column:1;grid-row:1;align-self:center;font-size:11px;font-weight:800;letter-spacing:.18em;text-transform:uppercase;color:var(--mut)}
+.lane.mile .val{grid-column:2;grid-row:1;font-size:clamp(30px,4vw,46px)}
+.lane.mile .trk{grid-column:1/-1;grid-row:2;margin-top:12px}.lane.mile .note{grid-column:1/-1;grid-row:3}
+.wk .sh{margin-bottom:12px}.wk .sh h2{font:800 13px/1 var(--f);font-style:normal;letter-spacing:.24em;color:var(--mut)}.wk .sh h2 em{color:var(--or)}
+.dblk{padding:18px 0 20px;border-bottom:1px solid var(--ln)}
+.dbh{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px}
+.dbh .nm{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;font:800 clamp(18px,2.2vw,24px)/1.1 var(--f)}
+.dbh .tdy{margin-left:auto;font-size:13px;font-weight:700;color:var(--mut)}.dbh .tdy b{color:var(--bk)}
+.dblk .brksum{margin:8px 0 10px}
+.plan.cwrap{padding:0 20px;border-top:0;margin-bottom:14px}
+.plan summary b{font:800 18px/1.2 var(--f);letter-spacing:0;text-transform:none}
+.plan summary .ps{margin-left:auto;font-size:11.5px;font-weight:800;letter-spacing:.1em;color:var(--mut)}
+.who2{margin:0 0 14px;font-size:12.5px;color:var(--mut);font-weight:600}.who2 b{color:var(--bk)}
+.psum{background:var(--bk);color:#fff;padding:14px 16px;margin:6px 0 4px}
+.psum h4{margin:0 0 10px;font-size:10.5px;font-weight:800;letter-spacing:.2em;text-transform:uppercase;color:#ffffff88}
+.psum ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.psum li{display:grid;grid-template-columns:66px auto auto minmax(0,1fr);gap:4px 12px;align-items:center;font-size:13.5px}
+.psum li.no{display:block;color:#ffffff88}
+.psum li b{font-weight:800}.psum .sk{font:900 14px var(--d);font-style:italic;color:var(--or)}.psum em{font-style:normal;color:#ffffffcc;overflow-wrap:anywhere}.psum em.no{color:#ffffff55}
+@media (max-width:760px){.psum li{grid-template-columns:60px auto minmax(0,1fr)}.psum li em{grid-column:1/-1}}
+
+
+/* ---------- Obrol mengambang ---------- */
+.fab{position:fixed;right:18px;bottom:calc(18px + env(safe-area-inset-bottom));z-index:70;display:inline-flex;align-items:center;gap:9px;background:var(--or);color:var(--bk);border:0;padding:13px 20px 13px 16px;font-weight:800;font-size:12.5px;letter-spacing:.1em;text-transform:uppercase;transform:skewX(-10deg);box-shadow:0 8px 24px #0000004d;transition:transform .25s var(--ez),background .2s}
+.fab>*{transform:skewX(10deg)}.fab:hover{transform:skewX(-10deg) translateY(-3px);background:var(--or2)}
+.fab svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.fab i{position:absolute;top:-8px;right:-6px;min-width:22px;height:22px;padding:0 5px;border-radius:11px;background:var(--bk);color:#fff;font:800 11px/22px var(--f);font-style:normal;text-align:center;animation:pulse 1.8s ease-in-out infinite}
+.cpanel{position:fixed;right:18px;bottom:calc(84px + env(safe-area-inset-bottom));z-index:70;width:min(380px,calc(100vw - 24px));height:min(520px,calc(100vh - 140px));display:flex;flex-direction:column;background:var(--bk);color:#fff;border-top:4px solid var(--or);box-shadow:0 18px 50px #00000066;clip-path:polygon(0 0,calc(100% - 26px) 0,100% 26px,100% 100%,0 100%);opacity:0;transform:translateY(24px) scale(.97);transform-origin:bottom right;transition:opacity .3s var(--ez),transform .35s var(--ez)}
+.cpanel.on{opacity:1;transform:none}
+.chd{display:flex;align-items:center;gap:10px;padding:14px 18px 10px}.chd b{font-size:24px}.chd b em{color:var(--or);font-style:inherit}.chd span{margin-left:auto;font-size:11.5px;font-weight:700;color:#ffffff99}
+.chd button{width:32px;height:32px;margin-right:18px;background:none;border:1.5px solid #ffffff44;color:#fff;font-size:20px;line-height:1;border-radius:50%}
+.cpanel .msgs{flex:1;height:auto;padding:4px 18px 10px}
+.cpanel .cm.mine{border-left-color:#fff;background:#FF5A1F26}
+.cpanel form{display:flex;gap:8px;padding:12px 18px 18px;margin:0}.cpanel form input{flex:1;min-width:0;background:#fff;border:2px solid transparent;padding:11px 13px;font-weight:600;color:var(--bk);border-radius:0}.cpanel form input:focus{border-color:var(--or);outline:0}
+.clogin{padding:14px 18px 20px;border-top:1px solid #ffffff1f;display:grid;gap:12px;justify-items:start}.clogin p{margin:0;color:#ffffffbb;font-size:13.5px}
+@media (max-width:760px){.fab{right:12px;bottom:calc(78px + env(safe-area-inset-bottom));padding:13px 15px}.fab span{display:none}.cpanel{right:12px;bottom:calc(136px + env(safe-area-inset-bottom));width:calc(100vw - 24px);height:min(480px,calc(100svh - 230px))}}
+@media (prefers-reduced-motion:reduce){.cpanel{transform:none}}
+
+/* ---------- Kalender ---------- */
+.cal{background:#fff;border-top:6px solid var(--bk);padding:22px}
+.lg{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+.lg span{display:inline-flex;align-items:center;gap:7px;background:var(--bg);padding:5px 12px 5px 9px;font-size:13px;font-weight:700;transform:skewX(-10deg)}.lg span>*{transform:skewX(10deg)}.lg i{width:11px;height:11px;background:var(--c);display:inline-block}
+.cn{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+.cn b{font:900 clamp(24px,4vw,38px)/1 var(--d);font-style:italic;text-transform:uppercase;letter-spacing:-.02em}
+.cn button{width:42px;height:42px;border:2px solid var(--bk);background:#fff;font-weight:900;font-size:18px;transition:background .2s,color .2s}.cn button:hover{background:var(--bk);color:#fff}
+.cg{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+.cg .wd{text-align:center;font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--mut);padding:2px 0}
+.cd{aspect-ratio:1/1;min-height:46px;border:0;background:var(--bg);padding:6px;display:flex;flex-direction:column;align-items:flex-start;justify-content:space-between;font:800 13px var(--f);text-align:left;transition:background .2s,color .2s,transform .2s var(--ez)}
+.cd:hover{transform:translateY(-2px);background:#e8e8e4}.cd.e{visibility:hidden}.cd.t{box-shadow:inset 0 -4px 0 var(--or)}.cd.on{background:var(--bk);color:#fff}
+.dt{display:flex;flex-wrap:wrap;gap:3px}.dt i{width:9px;height:9px;background:var(--c)}
+.dd{margin-top:18px;padding:18px;background:var(--bk);color:#fff}.dd h3{margin:0 0 10px;font:900 22px var(--d);font-style:italic;text-transform:uppercase;letter-spacing:-.01em}
+.dd p{margin:8px 0;display:flex;align-items:center;gap:10px}.dd p i{width:11px;height:11px;background:var(--c)}.dd p b{margin-left:auto;color:var(--or)}
+.hint{color:var(--mut);font-size:13px;font-weight:600}.dd .hint{color:#ffffff99;margin:0}
+
+/* ---------- Coach ---------- */
+.gate{max-width:420px;margin:30px auto;background:var(--bk);color:#fff;padding:32px 28px;clip-path:polygon(0 0,calc(100% - 30px) 0,100% 30px,100% 100%,0 100%)}
+.gate h2{margin:0 0 6px;font-size:38px}.gate p{margin:0 0 20px;color:#ffffffaa;font-size:14px}
+.gate input,.cform input{width:100%;background:#fff;border:2px solid transparent;padding:12px 14px;font-weight:600;color:var(--bk);border-radius:0}
+.gate input:focus,.cform input:focus{border-color:var(--or);outline:0}
+.gate form{display:grid;gap:14px}.err{color:var(--or);font-size:14px;font-weight:800;min-height:1.3em}.gate.shake{animation:shake .45s}@keyframes shake{20%,60%{transform:translateX(-9px)}40%,80%{transform:translateX(9px)}}
+.chead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:14px;margin-bottom:20px}
+.chead p{margin:6px 0 0;color:var(--mut);max-width:62ch;font-size:14px}
+.crows{display:grid;gap:14px}
+.crow{padding:18px 20px;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,2fr);gap:14px 26px;align-items:center}
+.crow .who b{display:block;font:800 19px/1.2 var(--f)}.crow .who span{display:block;font-size:12.5px;color:var(--mut);font-weight:600;margin-top:4px}
+.cform{display:grid;grid-template-columns:110px 100px minmax(0,1fr) auto;gap:10px;align-items:end}
+.cform label{font-size:10.5px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--mut);display:block}
+.cform input{border:2px solid var(--ln);margin-top:4px}
+.cform .acts{display:flex;gap:8px}
+.cform .sg{background:var(--bg);border:0;font-weight:800;font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;padding:12px 12px;white-space:nowrap}.cform .sg:hover{background:#e4e4e0}
+.cform .btn{padding:12px 16px}
+.toast{position:fixed;left:50%;bottom:calc(88px + env(safe-area-inset-bottom));transform:translate(-50%,30px);background:var(--bk);color:#fff;padding:12px 20px;font-weight:700;z-index:90;opacity:0;pointer-events:none;transition:.35s var(--ez);border-left:5px solid var(--or)}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+/* ---------- Klasemen ---------- */
+.pod{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;align-items:end;margin:6px 0 40px}
+.pb{position:relative;padding:18px 16px 16px;overflow:hidden;transform-origin:bottom;transform:scaleY(0);transition:transform .9s var(--ez);transition-delay:calc(var(--i,0)*140ms + 150ms)}
+.in .pb,.pb.in{transform:none}
+.pb.p1{height:270px;background:var(--or);color:var(--bk)}.pb.p2{height:215px;background:var(--bk);color:#fff}.pb.p3{height:175px;background:#fff;color:var(--bk);box-shadow:inset 0 0 0 3px var(--bk)}
+.pb .no{position:absolute;right:8px;bottom:-14px;font:900 120px/1 var(--d);font-style:italic;opacity:.2}
+.pb .nm{display:block;font:900 clamp(15px,2.5vw,23px)/1.1 var(--d);font-style:italic;text-transform:uppercase;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;position:relative}
+.pb strong{display:block;font:900 clamp(30px,5.5vw,54px)/1 var(--d);font-style:italic;letter-spacing:-.03em;margin-top:6px;position:relative}.pb strong small{font:800 13px var(--f);font-style:normal;margin-left:4px;opacity:.7}
+.pb .s{display:block;font-size:12px;font-weight:700;opacity:.8;margin-top:4px;position:relative}
+.pb::before{content:"";position:absolute;left:0;right:0;top:0;height:10px;background:repeating-conic-gradient(var(--bk) 0 25%,#fff 0 50%) 0 0/10px 10px;opacity:.9}
+.tw{overflow-x:auto;background:#fff;border-top:6px solid var(--bk)}
+table{border-collapse:collapse;width:100%;min-width:760px;font-size:14px}
+th,td{padding:13px 14px;text-align:right;white-space:nowrap}th:nth-child(-n+2),td:nth-child(-n+2){text-align:left}
+th{font-size:10.5px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--mut);border-bottom:2px solid var(--bk)}
+th button{background:none;border:0;padding:0;font:inherit;letter-spacing:inherit;text-transform:inherit;color:inherit}th button:hover,th[aria-sort] button{color:var(--bk)}
+th[aria-sort=ascending] button::after{content:" ▲";color:var(--or)}th[aria-sort=descending] button::after{content:" ▼";color:var(--or)}
+tbody tr{border-bottom:1px solid var(--ln);transition:background .2s}tbody tr:hover{background:#FFF4EE}
+td:nth-child(2){font-weight:800}td.hl{font-weight:900;color:var(--or)}
+.chat{margin-top:34px;background:var(--bk);color:#fff;padding:24px;display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:22px}
+.chat h2{margin:0;font-size:clamp(30px,4vw,46px)}.chat h2 em{color:var(--or);font-style:inherit}.chat .sub{color:#ffffff99;font-size:14px;margin:12px 0 0}
+.msgs{height:300px;overflow-y:auto;display:flex;flex-direction:column;gap:8px;padding-right:4px}
+.cm{background:#ffffff12;padding:9px 13px;font-size:14px;border-left:3px solid var(--or)}.cm b{color:var(--or)}.cm span{margin-left:8px;font-size:11.5px;color:#ffffff77}.cm p{margin:2px 0 0;overflow-wrap:anywhere}
+.chat .hint{color:#ffffff88}
+.chat form{margin-top:12px;display:grid;gap:8px}.chat .row{display:flex;gap:8px}
+.chat input{width:100%;background:#fff;border:2px solid transparent;padding:11px 13px;font-weight:600;color:var(--bk);border-radius:0}.chat input:focus{border-color:var(--or);outline:0}
+.chat .btn{white-space:nowrap}
+footer{background:var(--bk);color:#ffffff88;font-size:12.5px;font-weight:600;padding:26px 0 calc(26px + env(safe-area-inset-bottom))}
+footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}footer b{color:#fff;font-family:var(--d);font-style:italic;font-weight:900}footer b i{color:var(--or);font-style:inherit}
+
+/* ---------- Bottom nav (HP) ---------- */
+.bnav{display:none}
+@media (max-width:900px){
+  .hero .wrap{grid-template-columns:1fr;padding:16px 0 18px}
+  .hero .wrap>.txt{position:relative;z-index:2}
+  .ph{position:absolute;right:-10px;top:6px;bottom:0;width:36%;max-width:none;max-height:none;aspect-ratio:auto;opacity:.3;pointer-events:none;z-index:0}
+  .ph .cap,.ph .slab{display:none}
+  .hero h1{font-size:clamp(25px,7.4vw,46px)}.evs{grid-template-columns:1fr}.evmore>div{grid-template-columns:1fr}
+  .ring{width:88px}.ring .pc span{display:none}.team{gap:16px}.tstats{display:grid;grid-template-columns:repeat(3,auto);justify-content:start;gap:8px 18px}.tstats div{min-width:0}.tstats b{font-size:20px}.tstats span{font-size:9.5px}
+  .crow{grid-template-columns:1fr}.cform{grid-template-columns:1fr 1fr}.cform .nt,.cform .acts{grid-column:1/-1}
+  .chat{grid-template-columns:1fr}
+}
+@media (max-width:760px){
+  #intro .w{font-size:clamp(46px,13.4vw,90px)}#intro .isil{right:-18%;height:62vh;animation-name:isilInM}@keyframes isilInM{to{opacity:.55;transform:none}}#intro .iq{bottom:9vh}
+  .dnav{display:none}.hdr .wrap{gap:10px}.logo small{display:none}.hact{margin-left:auto}
+  .btn .lg-t{display:none}.btn .sm-t{display:inline}
+  body{padding-bottom:calc(66px + env(safe-area-inset-bottom))}
+  .bnav{display:grid;grid-template-columns:repeat(4,1fr);position:fixed;left:0;right:0;bottom:0;z-index:60;background:var(--bk);border-top:3px solid var(--or);padding-bottom:env(safe-area-inset-bottom)}
+  .bnav button{background:none;border:0;color:#ffffff88;padding:9px 2px 8px;display:flex;flex-direction:column;align-items:center;gap:3px;font-size:10px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;position:relative}
+  .bnav svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+  .bnav button[aria-current=page]{color:#fff}.bnav button[aria-current=page] svg{stroke:var(--or)}
+  .bnav button[aria-current=page]::before{content:"";position:absolute;top:-3px;left:22%;right:22%;height:3px;background:#fff}
+  .wrap{width:calc(100% - 32px)}
+  .wk,.page{padding-top:30px}
+  .lane{grid-template-columns:34px minmax(0,1fr) auto;gap:4px 12px}.lane .rk{font-size:28px}
+  .lane .val{font-size:34px}.lane .val small{display:block;margin:2px 0 0;font-size:12px}
+  .pod{gap:6px}.pb{padding:14px 10px 12px}.pb.p1{height:240px}.pb.p2{height:196px}.pb.p3{height:160px}.pb .no{font-size:90px}.pb .s{font-size:11px}
+  .days span{height:26px;font-size:9.5px}
+  .cal{padding:14px}.cg{gap:4px}.cd{min-height:40px;padding:4px;font-size:12px}
+  .toast{bottom:calc(84px + env(safe-area-inset-bottom))}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  #intro .i1{display:none}#intro .w,#intro .isil,#intro .iq{transform:none;opacity:1}#intro .bar{transform:none}#intro .isil{height:min(60vh,560px)}.hero h1 .w,.ev,.evh,.evbtn,.scue{transform:none;opacity:1}.ph{clip-path:none}.rv{opacity:1;transform:none}
+  .fill{width:var(--w)}.dbar u{width:var(--w)}.ring .vl,.rg .vl{stroke-dasharray:var(--p) 100}.wc i{transform:none}.pb{transform:none}.tape .pin,.tape .pv{left:var(--v)}
+}
+</style>
+</head>
+<body>
+<div id="intro" role="presentation">
+  <div class="i1"><b>PACE<i>3</i></b><span>by Ir3 Runners</span></div>
+  <div><span class="ln"><span class="w">Train.</span></span><span class="ln"><span class="w">Track.</span></span><span class="ln"><span class="w">Transform.</span></span></div>
+  <div class="isil" aria-hidden="true"><div class="islab"></div><div class="iph"><img id="kip2" src="/img/kipchoge.jpg" alt=""><svg viewBox="0 0 120 150"><g class="rn"><circle cx="70" cy="22" r="11"/><path d="M62 40L54 78"/><g class="l1"><path d="M54 78L36 112L40 138"/></g><g class="l2"><path d="M54 78L76 104L66 136"/></g><g class="a1"><path d="M60 48L38 62L44 82"/></g><g class="a2"><path d="M60 48L84 58L98 44"/></g></g></svg></div></div>
+  <p class="iq">“No human is limited”<cite>— Eliud Kipchoge</cite></p>
+  <i class="bar"></i>
+  <button id="skip" type="button">Lewati</button>
+</div>
+<div id="wipe" aria-hidden="true"></div>
+
+<header class="hdr">
+  <div class="wrap">
+    <a class="logo" href="#home" aria-label="Pace3 Running Tracker, beranda"><b>PACE<i>3</i></b><small>Running Tracker · Ir III Runners</small></a>
+    <nav class="dnav" aria-label="Halaman">
+      <button type="button" data-v="home">Weekly Tracker</button>
+      <button type="button" data-v="individu">Individu</button>
+      <button type="button" data-v="kalender">Kalender</button>
+      <button type="button" data-v="klasemen">Klasemen</button>
+    </nav>
+    <div class="hact">
+      <a class="btn" href="/api/login"><span><span class="lg-t">Sambungkan Strava</span><span class="sm-t">Strava</span></span></a>
+      <button id="installBtn" class="icb" type="button" aria-label="Pasang aplikasi Pace3" title="Pasang aplikasi" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg></button>
+      <button id="coachBtn" class="icb" type="button" aria-label="Halaman coach (admin)" title="Coach / admin">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="1.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+<div id="msg" class="msgbar" role="status"></div>
+
+<main>
+<!-- ===== MINGGU INI (halaman pertama) ===== -->
+<section id="home" class="view">
+  <div class="hero" id="hero">
+    <div class="streaks" id="streaks" aria-hidden="true"></div>
+    <div class="wrap">
+      <div class="txt">
+        <div class="kick">Ir III Runners</div>
+        <h1 class="disp" aria-label="Train. Track. Transform."><span class="ln"><span class="w" style="--k:0">Train.</span></span><span class="ln"><span class="w" style="--k:1">Track.</span></span><span class="ln"><span class="w" style="--k:2">Transform.</span></span></h1>
+        <div class="evs" id="evs"></div>
+        
+      </div>
+      <div class="ph nophoto" id="ph">
+        <div class="slab"></div>
+        <div class="phin">
+          
+          <div class="fb" aria-hidden="true"><svg viewBox="0 0 120 150"><g class="rn"><circle cx="70" cy="22" r="11"/><path d="M62 40L54 78"/><g class="l1"><path d="M54 78L36 112L40 138"/></g><g class="l2"><path d="M54 78L76 104L66 136"/></g><g class="a1"><path d="M60 48L38 62L44 82"/></g><g class="a2"><path d="M60 48L84 58L98 44"/></g></g></svg></div>
+        </div>
+        <span class="cap">Eliud Kipchoge</span>
+      </div>
+    </div>
+  </div>
+  <div class="tick" aria-hidden="true"><div id="tickIn"></div></div>
+
+  <div class="wk" id="wk">
+    <div class="wrap">
+      <div class="sh">
+        <h2 class="disp">Weekly <em>tracker</em></h2>
+        <div class="meta"><span id="wkRange"></span><span id="sub"></span><button class="btn dk rf" type="button"><span>Perbarui data</span></button></div>
+      </div>
+      <div id="weekBody"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== INDIVIDU ===== -->
+<section id="individu" class="view" hidden>
+  <div class="page"><div class="wrap">
+    <div class="sh"><h2 class="disp">Data <em>individu</em></h2><div class="meta"><span>Delapan minggu terakhir, target coach, dan kecepatan</span></div></div>
+    <div class="cards" id="board"></div>
+  </div></div>
+</section>
+
+<!-- ===== KALENDER ===== -->
+<section id="kalender" class="view" hidden>
+  <div class="page"><div class="wrap">
+    <div class="sh"><h2 class="disp">Kalender <em>lari</em></h2></div>
+    <div class="cal"><div class="lg" id="lg"></div><div class="cn"><button type="button" id="cp" aria-label="Bulan sebelumnya">‹</button><b id="cb"></b><button type="button" id="cx" aria-label="Bulan berikutnya">›</button></div><div class="cg" id="cg"></div><div class="dd" id="dd"><p class="hint">Pilih tanggal untuk melihat siapa yang lari dan berapa kilometernya.</p></div></div>
+  </div></div>
+</section>
+
+<!-- ===== COACH ===== -->
+<section id="coach" class="view" hidden>
+  <div class="page"><div class="wrap" id="coachBody"></div></div>
+</section>
+
+<!-- ===== KLASEMEN (terakhir) ===== -->
+<section id="klasemen" class="view" hidden>
+  <div class="page"><div class="wrap">
+    <div class="sh"><h2 class="disp">Klasemen <em>musim</em></h2><div class="meta"><span>Ini bukan lomba. Cuma catatan siapa yang paling rajin menabung kilometer.</span></div></div>
+    <div id="podium"></div>
+    <div class="tw"><table><thead><tr id="thead"></tr></thead><tbody id="tbody"></tbody></table></div>
+    <p class="hint">Klik judul kolom untuk mengurutkan. Pace tercepat = pace rata-rata terbaik dari satu lari (min. 1 km).</p>
+  </div></div>
+</section>
+</main>
+
+<footer><div class="wrap"><span><b>PACE<i>3</i></b> · Running Tracker by Ir III Runners</span><span>Data dari Strava · minggu berjalan Senin–Minggu (WIB)</span></div></footer>
+
+<nav class="bnav" aria-label="Halaman">
+  <button type="button" data-v="home"><svg viewBox="0 0 24 24"><path d="M3 12l9-8 9 8M5 10v10h5v-6h4v6h5V10"/></svg>Weekly</button>
+  <button type="button" data-v="individu"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-5 15-5 16 0"/></svg>Individu</button>
+  <button type="button" data-v="kalender"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="1"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Kalender</button>
+  <button type="button" data-v="klasemen"><svg viewBox="0 0 24 24"><path d="M8 21V11H3v10zM15 21V4H9v17zM21 21v-7h-6v7z"/></svg>Klasemen</button>
+</nav>
+<button id="chatFab" class="fab" type="button" aria-expanded="false" aria-controls="chatPanel" aria-label="Buka ruang obrol"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.5 7.2L4 20l1-4.2A8 8 0 1 1 21 12z"/></svg><span>Obrol</span><i id="fabdot" hidden></i></button>
+<aside id="chatPanel" class="cpanel" role="dialog" aria-label="Ruang obrol" hidden>
+  <div class="chd"><b class="disp">Ruang <em>obrol</em></b><span id="cwho"></span><button id="cclose" type="button" aria-label="Tutup obrol">×</button></div>
+  <div id="cmsgs" class="msgs" aria-live="polite"></div>
+  <form id="cform" hidden><input id="cinput" maxlength="240" placeholder="Tulis pesan..." aria-label="Pesan" autocomplete="off"><button class="btn" type="submit"><span>Kirim</span></button></form>
+  <div id="clogin" class="clogin"><p>Nama obrolan otomatis pakai nama Strava-mu.</p><a class="btn" href="/api/login"><span>Sambungkan Strava</span></a></div>
+</aside>
+<div id="toast" class="toast" role="status"></div>
+
+<script>
+const $=(s)=>document.querySelector(s),$$=(s)=>[...document.querySelectorAll(s)];
+const RM=matchMedia("(prefers-reduced-motion:reduce)").matches;
+const esc=(t)=>String(t).replace(/[&<>"]/g,(c)=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const fmt=(n,d=1)=>n.toLocaleString("id-ID",{minimumFractionDigits:d,maximumFractionDigits:d});
+const km=(n)=>fmt(n,1);
+const pace=(p)=>{if(!p)return "–";const t=Math.round(p);return Math.floor(t/60)+":"+String(t%60).padStart(2,"0")};
+const dur=(s)=>{const h=Math.floor(s/3600),m=Math.floor(s%3600/60);return h?h+"j "+m+"m":m+"m"};
+const MSG={ok:"Strava tersambung. Lari kamu sudah masuk Pace3.",ditolak:"Sambungan dibatalkan. Tekan “Sambungkan Strava” lagi untuk ikut.","izin-kurang":"Izin membaca aktivitas belum dicentang. Sambungkan lagi dan centang izin aktivitas.",penuh:"Kuota peserta sudah penuh.",gagal:"Gagal menyambung ke Strava. Coba lagi sebentar lagi."};
+let data=null,sort={k:"km",d:-1},token=null;
+try{token=sessionStorage.getItem("p3-tk")}catch{}
+const MON=["Jan","Feb","Mar","Apr","Mei","Jun","Jul","Agu","Sep","Okt","Nov","Des"];
+
+/* ---------- animasi bantu ---------- */
+let io=null;
+function reveal(root){
+  const els=[...root.querySelectorAll(".rv,.fill,.ring,.pcard,.pb")];
+  if(RM||!("IntersectionObserver" in window)){els.forEach(e=>e.classList.add("in"));root.querySelectorAll("[data-to]").forEach(c=>c.textContent=fmt(+c.dataset.to,+c.dataset.d||0));return}
+  io&&io.disconnect();
+  io=new IntersectionObserver((es)=>es.forEach(e=>{if(!e.isIntersecting)return;const t=e.target;t.classList.add("in");io.unobserve(t);t.querySelectorAll("[data-to]").forEach(count);if(t.dataset.to)count(t)}),{threshold:.12,rootMargin:"0px 0px -30px 0px"});
+  els.forEach(e=>io.observe(e));
+  root.querySelectorAll("[data-to]").forEach(c=>{if(!c.closest(".rv,.pcard,.ring,.pb"))count(c)});
+}
+function count(el){if(el.dataset.done)return;el.dataset.done=1;const to=+el.dataset.to,d=+el.dataset.d||0,t0=performance.now(),D=1300;
+  const f=(t)=>{const p=Math.min(1,(t-t0)/D),e=1-Math.pow(1-p,4);el.textContent=fmt(to*e,d);if(p<1)requestAnimationFrame(f)};requestAnimationFrame(f)}
+const cu=(v,d=1)=>`<span data-to="${v}" data-d="${d}">${fmt(v,d)}</span>`;
+
+/* ---------- status vs target ---------- */
+const weekFrac=()=>{const w=new Date(Date.now()+7*36e5),di=(w.getUTCDay()+6)%7;return Math.max(.02,Math.min(1,(di+(w.getUTCHours()+w.getUTCMinutes()/60)/24)/7))};
+function planExp(r){const p=r.plans&&r.plans[data.weekStart];if(!p)return null;const w=new Date(Date.now()+7*36e5),di=(w.getUTCDay()+6)%7,hf=(w.getUTCHours()+w.getUTCMinutes()/60)/24;let e=0;p.forEach((d,i)=>{const k=d?d.km:0;if(i<di)e+=k;else if(i===di)e+=k*hf});return e}
+function status(r){
+  if(!r.target)return{c:"none",t:"Belum ada menu",pct:0};
+  const tk=r.target.km,pct=r.weekKm/tk,pe=planExp(r),exp=pe==null?tk*weekFrac():pe;
+  if(pct>=1)return{c:"done",t:"Tercapai",pct,exp};
+  if(exp<.5)return{c:"on",t:"Sesuai jalur",pct,exp};
+  if(r.weekKm>=exp*1.1)return{c:"ahead",t:"Di depan jalur",pct,exp};
+  if(r.weekKm>=exp*.9)return{c:"on",t:"Sesuai jalur",pct,exp};
+  return{c:"behind",t:"Perlu dikejar",pct,exp};
+}
+const weekLabel=()=>{if(!data||!data.weekStart)return "";const a=new Date(data.weekStart+"T00:00:00Z"),b=new Date(a.getTime()+6*864e5);return `${a.getUTCDate()} ${MON[a.getUTCMonth()]} – ${b.getUTCDate()} ${MON[b.getUTCMonth()]} ${b.getUTCFullYear()}`};
+
+/* ---------- Menu & breakdown harian ---------- */
+const TYPES={easy:["Easy Run","easy"],tempo:["Tempo Run","tempo"],interval:["Interval","int"],long:["Long Run","long"],recovery:["Recovery Run","easy"],fartlek:["Fartlek","tempo"],hill:["Hill Repeat","int"],prog:["Progression Run","tempo"],race:["Race Pace","int"],cross:["Cross Training","cross"],strength:["Strength","cross"],rest:["Rest","rest"]};
+const DN=["Sen","Sel","Rab","Kam","Jum","Sab","Min"];
+const addD=(k,n)=>new Date(Date.parse(k+"T00:00:00Z")+n*864e5).toISOString().slice(0,10);
+const todayKey=()=>new Date(Date.now()+7*36e5).toISOString().slice(0,10);
+function dayGrid(r){
+  const wk=data.weekStart,plan=r.plans&&r.plans[wk],today=todayKey(),A=(k)=>r.days&&r.days[k]?r.days[k][0]:0;
+  const planKm=plan?plan.reduce((a,d)=>a+(d?d.km:0),0):0,sess=plan?plan.filter(d=>d&&d.t!=="rest"&&d.km>0).length:0,actKm=DN.reduce((a,_,i)=>a+A(addD(wk,i)),0);
+  const cells=DN.map((n,i)=>{const k=addD(wk,i),p=plan&&plan[i],act=A(k),pk=p?p.km:0,[lab,cl]=p?(TYPES[p.t]||["–","rest"]):["Tanpa menu","rest"];
+    let st="",sc="";
+    if(p&&p.t==="rest"){st=act>0?"Bonus lari":"Istirahat";sc=act>0?"ok":""}
+    else if(p&&pk>0){if(act>=pk*.9){st="Selesai";sc="ok"}else if(k>today){st="Akan datang"}else if(k===today){st="Hari ini";sc="td"}else{st=act>0?"Kurang":"Terlewat";sc="miss"}}
+    else if(act>0){st="Lari";sc="ok"}else st=k>today?"":"–";
+    const w=pk?Math.min(100,act/pk*100):act>0?100:0;
+    return `<div class="dcell${k===today?" today":""}"><div class="dh"><b>${n}</b><span>${+k.slice(8)}/${+k.slice(5,7)}</span></div><span class="tp ${cl}">${lab}</span>${p&&(pk||p.pace)?`<div class="dp">${pk?km(pk)+" km":""}${p.pace?` · ${p.pace}/km`:""}</div>`:""}${p&&p.note?`<div class="dn">${esc(p.note)}</div>`:""}<div class="da ${sc}"><b>${km(act)}</b> km<em>${st}</em></div><i class="dbar"><u style="--w:${w.toFixed(0)}%"></u></i></div>`}).join("");
+  return `<div class="brkgrid">${cells}</div>`}
+function planSum(p){return p?{km:p.reduce((a,d)=>a+(d?d.km:0),0),n:p.filter(d=>d&&d.t!=="rest"&&d.km>0).length}:{km:0,n:0}}
+function targetFrom(p){const t=planSum(p);return t.km>0?{km:Math.round(t.km*10)/10,runs:t.n,note:""}:null}
+function todayMenu(r){const p=r.plans&&r.plans[data.weekStart],d=p&&p[(new Date(Date.now()+7*36e5).getUTCDay()+6)%7];if(!d)return "";const lab=(TYPES[d.t]||["–"])[0];return `Hari ini: <b>${lab}${d.km?" "+km(d.km)+" km":""}${d.pace?" @"+d.pace:""}</b>`}
+
+/* ---------- Halaman 1: mingguan vs target ---------- */
+function mileBar(r,s){
+  const tg=r.target,scale=Math.max(tg?tg.km:0,r.weekKm,tg?0:r.bestKm,1);
+  const w=(r.weekKm/scale*100).toFixed(1),m=tg?(tg.km/scale*100).toFixed(1):0,ex=tg?(Math.min(s.exp,scale)/scale*100).toFixed(1):0;
+  const runs=tg&&tg.runs?` · <b>${r.weekRuns}/${tg.runs}</b> sesi`:` · ${r.weekRuns} sesi`;
+  return `<div class="lane mile"><span class="ml">Total mileage${tg?` · ${Math.round(s.pct*100)}%`:""}</span><div class="val">${cu(r.weekKm,1)}<small class="tg">${tg?"/ "+km(tg.km)+" km":"km"}</small></div><div class="trk"><div class="track"><div class="fill ${s.c==="done"?"dn":tg?"":"gh"}" style="--w:${w}%"></div>${tg?`<span class="mk" style="--m:${m}%"></span>`:""}${tg&&s.c!=="done"?`<span class="mk exp" style="--m:${ex}%"></span>`:""}</div></div><div class="note">${tg?`Sisa <b>${km(Math.max(0,tg.km-r.weekKm))} km</b>`:`Minggu lalu <b>${km(r.lastKm)} km</b>`}${runs}</div></div>`}
+function home(){
+  $("#wkRange").textContent=weekLabel();
+  const body=$("#weekBody");
+  const dnow=new Date(Date.now()+7*36e5),di=(dnow.getUTCDay()+6)%7,strip=`<div class="days" aria-hidden="true">${DN.map((n,i)=>`<span class="${i<di?"past":i===di?"now":""}"><b>${n}</b></span>`).join("")}</div>`;
+  if(!data||!data.rows.length){body.innerHTML='<div class="empty">Belum ada pelari. Tekan “Sambungkan Strava” untuk jadi yang pertama.</div>';return}
+  const blocks=[...data.rows].sort((a,b)=>((a.plans&&a.plans[data.weekStart])?0:1)-((b.plans&&b.plans[data.weekStart])?0:1)||a.name.localeCompare(b.name)).map((r,i)=>{const s=status(r),p=r.plans&&r.plans[data.weekStart],sm=planSum(p),tm=todayMenu(r);
+    return `<article class="dblk rv" style="--i:${Math.min(i,4)}"><div class="dbh"><span class="nm"><span>${esc(r.name)}</span><span class="chip ${s.c}"><span>${s.t}</span></span></span>${tm?`<span class="tdy">${tm}</span>`:""}</div><div class="brksum">${p?`<span>Menu minggu ini: <b>${km(sm.km)} km</b> · <b>${sm.n}</b> sesi</span>`:"<span>Coach belum mengisi menu minggu ini.</span>"}</div>${dayGrid(r)}${mileBar(r,s)}</article>`}).join("");
+  const rows=[...data.rows].map(r=>({r,s:status(r)})).sort((a,b)=>(b.r.target?1:0)-(a.r.target?1:0)||b.s.pct-a.s.pct||b.r.weekKm-a.r.weekKm);
+  const withT=rows.filter(x=>x.r.target),totKm=data.rows.reduce((s,r)=>s+r.weekKm,0),totT=withT.reduce((s,x)=>s+x.r.target.km,0),
+        totKmT=withT.reduce((s,x)=>s+x.r.weekKm,0),sess=data.rows.reduce((s,r)=>s+r.weekRuns,0),done=withT.filter(x=>x.s.c==="done").length,
+        pctT=totT?totKmT/totT:0,gap=totT?totKmT-totT*weekFrac():0;
+  const team=`<div class="team rv"><div>
+      <div class="tlab">Total mileage tim · ${esc(String(data.rows.length))} pelari</div>
+      <div class="tnum">${cu(totKm,1)}${totT?`<small class="of">/ ${fmt(totT,0)} km</small>`:"<small>km</small>"}</div>
+      <div class="tstats"><div><b>${sess}</b><span>sesi lari</span></div>${totT?`<div><b>${done}/${withT.length}</b><span>target tercapai</span></div><div><b>${gap>=0?"+":"−"}${km(Math.abs(gap))}</b><span>${gap>=0?"di depan jalur":"di belakang jalur"}</span></div>`:'<div><b>–</b><span>menunggu menu coach</span></div>'}</div>
+    </div>
+    ${totT?`<div class="ring rv" style="--p:${Math.min(100,pctT*100).toFixed(1)}"><svg viewBox="0 0 120 120" aria-hidden="true"><circle class="tk" cx="60" cy="60" r="52" pathLength="100"/><circle class="vl" cx="60" cy="60" r="52" pathLength="100"/></svg><div class="pc"><div><b>${Math.round(pctT*100)}%</b><br><span>dari target</span></div></div></div>`:""}</div>`;
+  const legend=`<div class="lgd"><span><i style="background:var(--or)"></i>Capaian minggu ini</span><span><i style="background:var(--bk)"></i>Garis target</span><span><i style="border-left:3px dotted var(--bk);width:0;height:10px"></i>Posisi ideal hari ini</span></div>`;
+  body.innerHTML=strip+team+`<div class="sech"><h3 class="disp">Target & menu <em>harian</em></h3><span>Senin–Minggu · jenis latihan, km, dan target pace dari coach. Total mileage tiap pelari ada di bawah menunya.</span></div>`+legend+blocks;
+  reveal(body);
+}
+
+/* ---------- Individu ---------- */
+const paceTape=(label,p)=>{const v=p?Math.max(0,Math.min(1,(480-p)/300))*100:0;
+  return `<div class="trow"><span>${label}</span></div><div class="tape" style="--v:${v.toFixed(1)}%"><span class="pv">${pace(p)} /km</span><i class="pin"></i></div>`};
+function dash(){
+  const board=$("#board");
+  if(!data||!data.rows.length){board.innerHTML='<div class="empty">Belum ada pelari.</div>';return}
+  const rows=[...data.rows].sort((a,b)=>a.name.localeCompare(b.name));
+  board.innerHTML=rows.map((r,i)=>{
+    const s=status(r),tg=r.target,pct=tg?Math.min(100,r.weekKm/tg.km*100):0,wk=r.weeks||[],mx=Math.max(1,tg?tg.km:0,...wk.map(x=>x.km));
+    const chart=wk.length?`<div class="wchart" role="img" aria-label="Kilometer per minggu: ${wk.map(x=>km(x.km)).join(", ")}">${tg?`<div class="wtg" style="--b:${(tg.km/mx*80).toFixed(1)}px"></div>`:""}${wk.map((x,j)=>{const cur=j===wk.length-1,hit=tg&&x.km>=tg.km&&!cur,d=x.k.split("-");
+      return `<div class="wc" style="--j:${j}"><i class="${cur?"cur":hit?"hit":""}" style="--h:${(x.km/mx*80).toFixed(1)}px"></i><span>${+d[2]}/${+d[1]}</span></div>`}).join("")}</div>`:"";
+    return `<article class="pcard rv" style="--i:${i%6}">
+      <div class="ph2"><span class="av"><span>${esc(r.name[0]||"?")}</span></span><div class="n">${esc(r.name)}${r.error?' <span class="warn">· sambungkan ulang Strava</span>':""}<small>${tg?s.t:"Belum ada target"}</small></div></div>
+      <div class="pmain"><div class="bg">${cu(r.weekKm,1)}<small>${tg?"dari target "+km(tg.km)+" km":"km minggu ini"}</small></div>
+        ${tg?`<div class="rg" style="--p:${pct.toFixed(1)}"><svg viewBox="0 0 120 120" aria-hidden="true"><circle class="tk" cx="60" cy="60" r="50" pathLength="100"/><circle class="vl" cx="60" cy="60" r="50" pathLength="100"/></svg><b>${Math.round(r.weekKm/tg.km*100)}%</b></div>`:""}</div>
+      ${tg&&(tg.note||tg.runs)?`<p class="cnote"><b>Coach</b>${tg.runs?`${r.weekRuns}/${tg.runs} sesi. `:""}${esc(tg.note||"")}</p>`:""}
+      <div class="sect"><h4><span>8 minggu terakhir</span><span>${r.avg4!=null?"rata² "+km(r.avg4)+" km":""}</span></h4>${chart||'<p class="hint">Belum ada data mingguan.</p>'}</div>
+      <div class="sect"><h4><span>Kecepatan</span><span>cepat →</span></h4>${paceTape("Pace tercepat",r.bestPace)}<div class="tapel"><span>8:00</span><span>6:00</span><span>4:00</span><span>3:00</span></div>${paceTape("Pace rata-rata",r.pace)}</div>
+      <div class="sect"><div class="stats"><div>Total km<b>${km(r.km)}</b></div><div>Total lari<b>${r.runs}x</b></div><div>Terpanjang<b>${km(r.longest)} km</b></div><div>Waktu gerak<b>${dur(r.time)}</b></div></div></div></article>`}).join("");
+  reveal(board);
+}
+
+/* ---------- Kalender ---------- */
+const WARNA=["#FF5A1F","#0B0B0C","#2F6BFF","#12A67A","#E7A900","#B4379B","#8A8A8A","#D93636","#12B5C9","#8A5A34"],BLN=["Januari","Februari","Maret","April","Mei","Juni","Juli","Agustus","September","Oktober","November","Desember"],HARI=["Minggu","Senin","Selasa","Rabu","Kamis","Jumat","Sabtu"];
+let cm=null,cd=null;
+function kal(){const rows=data?[...data.rows].sort((a,b)=>a.name.localeCompare(b.name)):[],w=new Date(Date.now()+7*36e5);
+  if(!cm)cm={y:w.getUTCFullYear(),m:w.getUTCMonth()};
+  const col=(r)=>WARNA[rows.indexOf(r)%WARNA.length],pad=(n)=>String(n).padStart(2,"0"),today=w.toISOString().slice(0,10);
+  $("#lg").innerHTML=rows.map(r=>`<span style="--c:${col(r)}"><i></i><span>${esc(r.name)}</span></span>`).join("")||'<span class="hint">Belum ada pelari.</span>';
+  $("#cb").textContent=BLN[cm.m]+" "+cm.y;
+  const first=(new Date(Date.UTC(cm.y,cm.m,1)).getUTCDay()+6)%7,n=new Date(Date.UTC(cm.y,cm.m+1,0)).getUTCDate();
+  let g=["Sen","Sel","Rab","Kam","Jum","Sab","Min"].map(x=>`<div class="wd">${x}</div>`).join("")+'<div class="cd e"></div>'.repeat(first);
+  for(let d=1;d<=n;d++){const k=cm.y+"-"+pad(cm.m+1)+"-"+pad(d),who=rows.filter(r=>r.days&&r.days[k]);
+    g+=`<button type="button" class="cd${k===today?" t":""}${k===cd?" on":""}" data-d="${k}"><span>${d}</span><span class="dt">${who.map(r=>`<i style="--c:${col(r)}"></i>`).join("")}</span></button>`}
+  $("#cg").innerHTML=g;
+  const dd=$("#dd");if(!cd)return;const who=rows.filter(r=>r.days&&r.days[cd]),t=new Date(cd+"T00:00:00Z");
+  dd.innerHTML=`<h3>${HARI[t.getUTCDay()]}, ${t.getUTCDate()} ${BLN[t.getUTCMonth()]} ${t.getUTCFullYear()}</h3>`+(who.length?who.map(r=>`<p style="--c:${col(r)}"><i></i>${esc(r.name)}<b>${km(r.days[cd][0])} km${r.days[cd][1]>1?" · "+r.days[cd][1]+" lari":""}</b></p>`).join("")+`<p><b style="margin-left:0;color:#fff">Total ${km(who.reduce((s,r)=>s+r.days[cd][0],0))} km</b></p>`:'<p class="hint">Tidak ada yang lari di hari ini.</p>')}
+$("#cg").addEventListener("click",(e)=>{const b=e.target.closest(".cd[data-d]");if(b){cd=b.dataset.d;kal()}});
+$("#cp").addEventListener("click",()=>{cm.m--;if(cm.m<0){cm.m=11;cm.y--}kal()});
+$("#cx").addEventListener("click",()=>{cm.m++;if(cm.m>11){cm.m=0;cm.y++}kal()});
+
+/* ---------- Coach / admin ---------- */
+function planEditor(r){
+  const wk=data.weekStart,weeks=[[wk,"Minggu ini"],[addD(wk,7),"Minggu depan"]];
+  const opts='<option value="">— pilih menu —</option>'+Object.entries(TYPES).map(([k,v])=>`<option value="${k}">${v[0]}</option>`).join("");
+  const block=([k,lab],wi)=>{const pl=r.plans&&r.plans[k]||[];
+    return `<div class="pweek" data-w="${k}"${wi?" hidden":""}>${DN.map((n,i)=>{const d=pl[i]||{},dd=addD(k,i);
+      return `<div class="pday"><b>${n}<small>${+dd.slice(8)}/${+dd.slice(5,7)}</small></b><select name="t${i}" aria-label="Menu ${n}">${d.t?opts.replace(`value="${d.t}"`,`value="${d.t}" selected`):opts}</select><input class="pk" name="k${i}" type="number" min="0" max="100" step="0.5" inputmode="decimal" placeholder="km" value="${d.km||""}" aria-label="Target km ${n}"><input class="pp" name="p${i}" inputmode="numeric" placeholder="pace 6:00" maxlength="5" value="${esc(d.pace||"")}" aria-label="Target pace ${n}"><input class="pn" name="n${i}" maxlength="120" placeholder="catatan, mis. 6x800m jeda 90 dtk" value="${esc(d.note||"")}" aria-label="Catatan ${n}"></div>`}).join("")}
+      <div class="psum"><h4>Ringkasan catatan harian</h4><ul></ul></div>
+      <div class="pfoot"><span class="tot">Total mileage: <b>0,0</b> km · <span class="cn2">0</span> sesi</span>${wi?'<button class="sg" type="button" data-act="copy">Salin dari minggu ini</button>':""}<button class="btn" type="button" data-act="save"><span>Simpan menu ${lab.toLowerCase()}</span></button></div></div>`};
+  const sm=planSum(r.plans&&r.plans[wk]),base=r.avg4>0?r.avg4:r.lastKm>0?r.lastKm:r.bestKm>0?r.bestKm:0;
+  return `<details class="plan cwrap" data-id="${r.id}"><summary><b>${esc(r.name)}</b><span class="ps">${sm.km?km(sm.km)+" km · "+sm.n+" sesi":"Belum ada menu"}</span></summary>
+    <p class="who2">Rata² 4 mgg: <b>${r.avg4!=null?km(r.avg4):"–"} km</b> · Rekor: <b>${km(r.bestKm)} km</b> · Minggu lalu: <b>${km(r.lastKm)} km</b> · Terpanjang: <b>${km(r.longest)} km</b>${base?` · Saran total minggu ini ≈ <b>${km(Math.round(base*1.1*2)/2)} km</b>`:""}</p>
+    <div class="ptabs">${weeks.map(([k,l],i)=>`<button type="button" data-w="${k}" aria-pressed="${i===0}">${l}</button>`).join("")}</div>${weeks.map(block).join("")}</details>`}
+function bindPlan(d){
+  const id=d.dataset.id,DAYS=["Senin","Selasa","Rabu","Kamis","Jumat","Sabtu","Minggu"];
+  const upd=(w)=>{let t=0,n=0,li="";
+    w.querySelectorAll(".pday").forEach((row,i)=>{const k=+row.querySelector(".pk").value||0,ty=row.querySelector("select").value,nt=row.querySelector(".pn").value.trim(),pc=row.querySelector(".pp").value.trim();
+      t+=k;if(ty&&ty!=="rest"&&k>0)n++;
+      if(ty)li+=`<li><b>${DAYS[i]}</b><span class="tp ${TYPES[ty][1]}">${TYPES[ty][0]}</span><span class="sk">${k?km(k)+" km":"–"}${pc?" · "+esc(pc)+"/km":""}</span><em class="${nt?"":"no"}">${nt?esc(nt):"tanpa catatan"}</em></li>`});
+    w.querySelector(".psum ul").innerHTML=li||'<li class="no">Belum ada menu diisi.</li>';
+    w.querySelector(".tot b").textContent=km(t);w.querySelector(".cn2").textContent=n;
+    if(w===d.querySelector(".pweek"))d.querySelector(".ps").textContent=t>0||n>0?km(t)+" km · "+n+" sesi":"Belum ada menu";
+    return t};
+  d.querySelectorAll(".pweek").forEach(w=>{upd(w);w.addEventListener("input",()=>upd(w))});
+  d.querySelectorAll(".ptabs button").forEach(b=>b.addEventListener("click",()=>{d.querySelectorAll(".ptabs button").forEach(x=>x.setAttribute("aria-pressed",x===b));d.querySelectorAll(".pweek").forEach(w=>w.hidden=w.dataset.w!==b.dataset.w)}));
+  d.addEventListener("click",async(e)=>{const a=e.target.closest("[data-act]");if(!a)return;const w=a.closest(".pweek");
+    if(a.dataset.act==="copy"){const src=d.querySelector(".pweek").querySelectorAll(".pday");w.querySelectorAll(".pday").forEach((row,i)=>{["select",".pk",".pp",".pn"].forEach(q=>row.querySelector(q).value=src[i].querySelector(q).value)});upd(w);toast("Menu disalin. Ubah seperlunya lalu simpan.");return}
+    const days=[...w.querySelectorAll(".pday")].map(row=>{const t=row.querySelector("select").value;return t?{t,km:row.querySelector(".pk").value,pace:row.querySelector(".pp").value.trim(),note:row.querySelector(".pn").value}:null});
+    if(days.some(x=>x&&x.pace&&!/^\d{1,2}:[0-5]\d$/.test(x.pace))){toast("Format pace harus m:dd, contoh 5:30");return}
+    a.disabled=true;
+    try{const r=await fetch("/api/plan",{method:"POST",headers:{"Content-Type":"application/json",Authorization:"Bearer "+token},body:JSON.stringify({id,week:w.dataset.w,days})}),j=await r.json();
+      if(r.status===401){toast(j.error||"Sesi habis");logout();return}if(!r.ok)throw new Error(j.error||"Gagal menyimpan");
+      const row=data.rows.find(x=>String(x.id)===id);if(row){row.plans=row.plans||{};row.plans[w.dataset.w]=j.days;row.target=targetFrom(row.plans[data.weekStart])}
+      toast(j.days?"Menu tersimpan. Total mileage "+km(planSum(j.days).km)+" km":"Menu dikosongkan")}
+    catch(x){toast(x.message)}a.disabled=false})}
+const toast=(t,ms=2400)=>{const e=$("#toast");e.textContent=t;e.classList.add("show");clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove("show"),ms)};
+const setAdminUI=()=>$("#coachBtn").classList.toggle("on",!!token);
+function logout(){token=null;try{sessionStorage.removeItem("p3-tk")}catch{}setAdminUI();coach()}
+function coach(){
+  const el=$("#coachBody");setAdminUI();
+  if(!token){
+    el.innerHTML=`<div class="gate"><h2 class="disp">Coach<br>area</h2><p>Khusus admin dan coach untuk mengatur menu dan target harian tiap pelari.</p>
+      <form id="gf"><input id="gp" type="password" placeholder="Sandi admin" autocomplete="current-password" aria-label="Sandi admin" required><div class="err" id="ge" role="alert"></div><button class="btn" type="submit"><span>Masuk</span></button></form></div>`;
+    $("#gf").addEventListener("submit",async(e)=>{e.preventDefault();const b=e.target.querySelector("button");b.disabled=true;$("#ge").textContent="";
+      try{const r=await fetch("/api/admin/login",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({password:$("#gp").value})}),j=await r.json();
+        if(!r.ok)throw new Error(r.status===401?"Kamu bukan Coach, gausah coba-coba yaa!":(j.error||"Gagal masuk."));token=j.token;try{sessionStorage.setItem("p3-tk",token)}catch{}coach();toast("Masuk sebagai admin")}
+      catch(x){$("#ge").textContent=x.message;const g=$(".gate");g.classList.remove("shake");void g.offsetWidth;g.classList.add("shake");$("#gp").select();b.disabled=false}});
+    return}
+  const rows=data?[...data.rows].sort((a,b)=>a.name.localeCompare(b.name)):[];
+  el.innerHTML=`<div class="chead"><div><h2 class="disp" style="margin:0;font-size:clamp(34px,5vw,60px)">Menu <em style="color:var(--or);font-style:inherit">harian</em></h2><p>Isi target tiap hari: jenis latihan, km, target pace, dan catatan. Total mileage mingguan dihitung otomatis dari jumlah km semua hari, dan ringkasan catatan per hari muncul di bawah tiap pelari.</p></div><button class="btn ol" id="lo" type="button" style="color:var(--bk)"><span>Keluar admin</span></button></div>
+  <div class="crows">${rows.length?rows.map(planEditor).join(""):'<div class="empty">Belum ada pelari yang tersambung.</div>'}</div>`;
+  $("#lo").addEventListener("click",logout);
+  $$(".plan").forEach(bindPlan);
+}
+
+/* ---------- Klasemen ---------- */
+const COLS=[["no","No"],["name","Pelari"],["km","Total km",(r)=>km(r.km)],["runs","Total lari",(r)=>r.runs],["weekKm","Km mgg ini",(r)=>km(r.weekKm)],["weekRuns","Lari mgg ini",(r)=>r.weekRuns],["bestPace","Pace tercepat",(r)=>pace(r.bestPace)+" /km"],["pace","Pace rata²",(r)=>pace(r.pace)+" /km"],["time","Waktu gerak",(r)=>dur(r.time)],["longest","Terpanjang",(r)=>km(r.longest)+" km"]];
+function podium(){const t=data?[...data.rows].sort((a,b)=>b.km-a.km).slice(0,3):[];
+  $("#podium").innerHTML=t.length?'<div class="pod">'+[1,0,2].filter(i=>t[i]).map(i=>{const r=t[i],p=i+1;
+    return `<div class="pb p${p}" style="--i:${p}"><span class="no">${p}</span><b class="nm">${esc(r.name)}</b><strong>${km(r.km)}<small>km</small></strong><span class="s">${r.runs} lari · ${dur(r.time)}</span><span class="s">${km(r.weekKm)} km minggu ini</span></div>`}).join("")+"</div>":"";
+  reveal($("#podium"))}
+function table(){podium();
+  $("#thead").innerHTML=COLS.map(([k,l])=>`<th scope="col"${sort.k===k?` aria-sort="${sort.d>0?"ascending":"descending"}"`:""}>${k==="no"?l:`<button type="button" data-k="${k}">${l}</button>`}</th>`).join("");
+  const rows=data?[...data.rows]:[];
+  rows.sort((a,b)=>{let x=a[sort.k],y=b[sort.k];if(sort.k==="name")return x.localeCompare(y)*sort.d;if(x==null)return 1;if(y==null)return -1;return (x-y)*sort.d});
+  $("#tbody").innerHTML=rows.length?rows.map((r,i)=>"<tr>"+COLS.map(([k,,f])=>`<td${k===sort.k?' class="hl"':""}>${k==="no"?i+1:f?f(r):esc(r.name)}</td>`).join("")+"</tr>").join(""):`<tr><td colspan="10" style="text-align:center;color:var(--mut)">Belum ada data.</td></tr>`}
+$("#thead").addEventListener("click",(e)=>{const b=e.target.closest("button");if(!b)return;const k=b.dataset.k;
+  sort=sort.k===k?{k,d:-sort.d}:{k,d:(k==="name"||k==="bestPace"||k==="pace")?1:-1};table()});
+
+/* ---------- Obrol mengambang (nama otomatis dari Strava) ---------- */
+let me=null,msgsCache=[];
+const seenGet=()=>{try{return +localStorage.getItem("p3-seen")||0}catch{return 0}};
+const seenSet=(t)=>{try{localStorage.setItem("p3-seen",String(t))}catch{}};
+const panelOpen=()=>!$("#chatPanel").hidden;
+function chatForm(){$("#cform").hidden=!me;$("#clogin").hidden=!!me;$("#cwho").textContent=me?"Kamu: "+me:""}
+function chatDraw(){
+  const b=$("#cmsgs"),end=b.scrollHeight-b.scrollTop-b.clientHeight<50;
+  b.innerHTML=msgsCache.length?msgsCache.map(x=>`<div class="cm${x.n===me?" mine":""}"><b>${esc(x.n)}</b><span>${new Date(x.t).toLocaleTimeString("id-ID",{hour:"2-digit",minute:"2-digit"})}</span><p>${esc(x.m)}</p></div>`).join(""):'<p class="hint">Belum ada obrolan. Sapa dulu yuk!</p>';
+  if(end||!b.dataset.init){b.scrollTop=b.scrollHeight;b.dataset.init=1}
+  const last=msgsCache.length?msgsCache[msgsCache.length-1].t:0;
+  if(panelOpen())seenSet(last);
+  const un=panelOpen()?0:msgsCache.filter(x=>x.t>seenGet()&&x.n!==me).length,d=$("#fabdot");d.hidden=!un;d.textContent=un>9?"9+":un;
+}
+async function chat(post){
+  try{const r=await fetch("/api/chat",post?{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(post)}:{});
+    if(r.status===401){me=null;chatForm();toast("Sambungkan Strava dulu untuk ikut ngobrol");return}
+    if(!r.ok)return;msgsCache=await r.json();chatDraw()}catch{}}
+async function loadMe(){try{const r=await fetch("/api/me");me=(await r.json()).name||null}catch{me=null}chatForm();chatDraw()}
+function chatToggle(o){const pn=$("#chatPanel"),f=$("#chatFab");o=o===undefined?pn.hidden:o;
+  if(o){pn.hidden=false;void pn.offsetWidth;pn.classList.add("on")}else{pn.classList.remove("on");setTimeout(()=>{if(!pn.classList.contains("on"))pn.hidden=true},300)}
+  f.setAttribute("aria-expanded",o);
+  if(o){seenSet(msgsCache.length?msgsCache[msgsCache.length-1].t:Date.now());chat().then(()=>{const b=$("#cmsgs");b.scrollTop=b.scrollHeight;if(me)$("#cinput").focus()})}chatDraw()}
+$("#chatFab").addEventListener("click",()=>chatToggle());
+$("#cclose").addEventListener("click",()=>chatToggle(false));
+addEventListener("keydown",(e)=>{if(e.key==="Escape"&&panelOpen())chatToggle(false)});
+$("#cform").addEventListener("submit",(e)=>{e.preventDefault();const t=$("#cinput").value.trim();if(!t)return;$("#cinput").value="";chat({text:t})});
+setInterval(()=>{if(!document.hidden)chat()},8000);
+
+/* ---------- Navigasi + wipe ---------- */
+const VIEWS=["home","individu","kalender","coach","klasemen"];
+let cur=null;
+function viewName(){const h=location.hash.slice(1);return h==="dashboard"?"individu":VIEWS.includes(h)?h:"home"}
+function paint(v){
+  VIEWS.forEach(x=>{const s=$("#"+x);s.hidden=x!==v});
+  const el=$("#"+v);el.style.animation="none";void el.offsetWidth;el.style.animation="";
+  $$("[data-v]").forEach(b=>{if(b.dataset.v===v)b.setAttribute("aria-current","page");else b.removeAttribute("aria-current")});
+  $("#coachBtn").setAttribute("aria-current",v==="coach"?"page":"false");
+  scrollTo(0,0);
+  if(v==="home")home();else if(v==="individu")dash();else if(v==="kalender")kal();else if(v==="coach")coach();else table()
+}
+function view(first){const v=viewName();if(v===cur&&!first)return;const prev=cur;cur=v;
+  if(first||prev===null||RM){paint(v);return}
+  const w=$("#wipe");w.classList.remove("go");void w.offsetWidth;w.classList.add("go");setTimeout(()=>paint(v),290)}
+$$("[data-v]").forEach(b=>b.addEventListener("click",()=>{location.hash=b.dataset.v}));
+$("#coachBtn").addEventListener("click",()=>{location.hash="coach"});
+$(".logo").addEventListener("click",(e)=>{e.preventDefault();if(location.hash==="#home")scrollTo({top:0,behavior:"smooth"});else location.hash="home"});
+addEventListener("hashchange",()=>view());
+
+
+/* ---------- Data ---------- */
+async function load(force){const bs=$$(".rf");bs.forEach(b=>b.disabled=true);
+  try{const r=await fetch("/api/leaderboard"+(force?"?refresh=1":""));if(!r.ok)throw 0;data=await r.json();
+    const t=data.lastSync?new Date(data.lastSync).toLocaleString("id-ID",{dateStyle:"medium",timeStyle:"short"}):"belum pernah";
+    $("#sub").textContent="Diperbarui "+t;
+    if(cur==="home")home();else if(cur==="individu")dash();else if(cur==="kalender")kal();else if(cur==="klasemen")table();else if(cur==="coach"&&token&&!document.activeElement.closest?.(".cwrap"))coach();
+  }catch{$("#sub").textContent="Gagal memuat data. Muat ulang halaman."}
+  bs.forEach(b=>b.disabled=false)}
+$$(".rf").forEach(b=>b.addEventListener("click",()=>load(true)));
+
+const st=new URLSearchParams(location.search).get("status");
+if(st&&MSG[st]){const m=$("#msg");m.textContent=MSG[st];m.style.display="block";history.replaceState(null,"",location.pathname+location.hash)}
+
+/* ---------- Hero: streaks, ticker, foto, parallax ---------- */
+/* ---------- Event terdekat ---------- */
+// Tambah event baru di sini (s = mulai, e = selesai, format YYYY-MM-DD). Otomatis diurutkan dan event lewat disembunyikan.
+const EVENTS=[
+  {n:"BFI Run",s:"2027-05-30",e:"2027-05-30"},
+  {n:"Jakim",s:"2027-06-12",e:"2027-06-13"}
+];
+const EV_MAX=2; // jumlah event yang langsung tampil; sisanya di tombol "Lihat event lain"
+function events(){
+  const w=new Date(Date.now()+7*36e5),t0=Date.UTC(w.getUTCFullYear(),w.getUTCMonth(),w.getUTCDate()),P=(x)=>{const [y,m,d]=x.split("-").map(Number);return Date.UTC(y,m-1,d)};
+  const list=EVENTS.map(x=>({...x,a:P(x.s),b:P(x.e||x.s)})).filter(x=>x.b>=t0).sort((x,y)=>x.a-y.a);
+  const box=$("#evs");if(!list.length){box.innerHTML="";return}
+  const card=(x,i)=>{const a=new Date(x.a),b=new Date(x.b),same=x.a===x.b,sm=a.getUTCMonth()===b.getUTCMonth()&&a.getUTCFullYear()===b.getUTCFullYear();
+    const big=same?a.getUTCDate():sm?a.getUTCDate()+"–"+b.getUTCDate():a.getUTCDate()+" "+MON[a.getUTCMonth()]+"–"+b.getUTCDate(),
+          sub=sm||same?MON[a.getUTCMonth()]+" "+a.getUTCFullYear():MON[b.getUTCMonth()]+" "+b.getUTCFullYear(),n=Math.round((x.a-t0)/864e5),
+          cd=x.a<=t0?"Sedang berlangsung":n===0?"Hari ini!":"H-"+n+" · hitung mundur";
+    return `<div class="ev" style="--e:${i}"><div class="evd"><b>${big}</b><span>${sub}</span></div><div class="evn"><strong>${esc(x.n)}</strong><small>${cd}</small></div></div>`};
+  const top=list.slice(0,EV_MAX),more=list.slice(EV_MAX);
+  box.innerHTML=`<div class="evh"><i></i>Event terdekat</div>`+top.map(card).join("")+(more.length?`<div class="evmore" id="evmore"><div>${more.map((x,i)=>card(x,i)).join("")}</div></div><button class="evbtn" type="button" id="evbtn" aria-expanded="false" aria-controls="evmore"><span>Lihat event lain (${more.length})</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>`:"");
+  if(more.length){const m=$("#evmore"),b=$("#evbtn");m.inert=true;
+    b.addEventListener("click",()=>{const o=!m.classList.contains("open");m.classList.toggle("open",o);m.inert=!o;b.setAttribute("aria-expanded",o);b.firstChild.textContent=o?"Tutup":"Lihat event lain ("+more.length+")"})}
+}
+events();
+$("#tickIn").innerHTML=Array(12).fill("<span>Train</span><span>Track</span><span>Transform</span>").join("");
+$("#streaks").innerHTML=Array.from({length:9},(_,i)=>{const t=(3.2+((i*37)%25)/10).toFixed(1),dl=((i*53)%40/10).toFixed(1),top=8+((i*61)%84),w=18+((i*29)%30),o=(.25+((i*17)%5)/10).toFixed(2);
+  return `<i style="top:${top}%;width:${w}vw;--t:${t}s;--dl:${dl}s;--o:${o}"></i>`}).join("");
+// Foto Kipchoge dipakai hanya di animasi pembuka (/img/kipchoge.jpg)
+const photo=(img,fail)=>{const f=()=>{if(img.src.endsWith(".png")){img.src="/img/kipchoge.jpg"}else fail()};img.addEventListener("error",f);if(img.complete&&!img.naturalWidth)f()};
+photo($("#kip2"),()=>$("#kip2").parentNode.classList.add("nf"));
+if(!RM&&matchMedia("(pointer:fine)").matches)$("#hero").addEventListener("pointermove",(e)=>{const r=e.currentTarget.getBoundingClientRect(),p=$("#ph");p.style.setProperty("--px",((e.clientX-r.left)/r.width-.5).toFixed(3));p.style.setProperty("--py",((e.clientY-r.top)/r.height-.5).toFixed(3))});
+
+/* ---------- Intro ---------- */
+const intro=$("#intro");
+const go=()=>document.body.classList.add("ready");
+const endIntro=()=>{if(intro.classList.contains("out"))return;intro.classList.add("out");go();setTimeout(()=>intro.remove(),900)};
+$("#skip").addEventListener("click",endIntro);setTimeout(endIntro,RM?2200:6500); // tampil setiap halaman dibuka; tombol Lewati tersedia
+
+/* ---------- Pasang sebagai aplikasi (PWA) ---------- */
+(()=>{const btn=$("#installBtn");let dip=null;
+  const standalone=matchMedia("(display-mode:standalone)").matches||navigator.standalone;
+  if(standalone)return;
+  const ios=/iphone|ipad|ipod/i.test(navigator.userAgent)&&!/crios|fxios/i.test(navigator.userAgent);
+  addEventListener("beforeinstallprompt",(e)=>{e.preventDefault();dip=e;btn.hidden=false});
+  addEventListener("appinstalled",()=>{btn.hidden=true;dip=null;toast("Pace3 terpasang. Cari ikonnya di layar utama atau daftar aplikasi.",4000)});
+  if(ios)btn.hidden=false;
+  btn.addEventListener("click",async()=>{
+    if(dip){dip.prompt();await dip.userChoice.catch(()=>{});dip=null;btn.hidden=true}
+    else toast("Di Safari: tekan tombol Bagikan, lalu pilih “Tambah ke Layar Utama”.",6000)});
+  if("serviceWorker" in navigator&&(location.protocol==="https:"||location.hostname==="localhost"))addEventListener("load",()=>navigator.serviceWorker.register("/sw.js").catch(()=>{}));
+})();
+
+view(true);load();loadMe();chat();
+</script>
+</body>
+</html>
