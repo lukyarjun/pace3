@@ -520,6 +520,26 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 }
 @media (min-width:761px){.rin[inert]{pointer-events:auto}}
 @media (prefers-reduced-motion:reduce){.dblk,.pcard{animation:none}.roll,.curl{transition:none!important;animation:none!important}.evm,.evp{transition:none}}
+
+/* Weekly Tracker: breakdown per pelari di semua layar */
+.dblk .tgl{cursor:pointer;padding-right:0}
+.dblk .tgl .chv{display:none!important}
+.mrow{display:flex;align-items:center;gap:14px;margin-top:10px}
+.dblk .tgl .mini{display:flex;align-items:center;gap:12px;flex:1;min-width:0;margin-top:0;font-size:12.5px;font-weight:700;color:var(--mut)}
+.dblk .mini b{font:900 20px/1 var(--d);font-style:italic;color:var(--bk)}
+.dblk .mini i{flex:1;max-width:360px;height:6px;background:var(--bg);position:relative;overflow:hidden}
+.dblk .mini i u{position:absolute;inset:0 auto 0 0;background:var(--or);width:var(--w)}
+.bkb{flex:none;display:inline-flex;align-items:center;gap:9px;background:var(--or);color:var(--bk);padding:10px 16px;font:800 12px var(--f);letter-spacing:.12em;text-transform:uppercase;transform:skewX(-10deg);box-shadow:0 4px 0 var(--bk);transition:background .25s,color .25s,transform .25s var(--ez),box-shadow .25s}
+.bkb>*{transform:skewX(10deg)}
+.bkb svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round;transition:transform .45s var(--ez)}
+.bkb .t2{display:none}.dblk.open .bkb .t1{display:none}.dblk.open .bkb .t2{display:inline}.dblk.open .bkb svg{transform:rotate(180deg)}
+.dblk .tgl:hover .bkb{background:var(--bk);color:var(--or);box-shadow:0 4px 0 var(--or);transform:skewX(-10deg) translateY(-2px)}
+.dblk .tgl:focus-visible{outline:2px solid var(--or);outline-offset:4px}
+.dblk .roll{display:grid;grid-template-rows:0fr;transition:grid-template-rows .6s var(--ez)}
+.dblk.open .roll{grid-template-rows:1fr}
+.dblk .rin{overflow:hidden;min-height:0}
+.dblk.open .rin{padding-top:6px}
+@media (max-width:760px){.bkb{padding:9px 12px;font-size:11px}.dblk .mini i{max-width:none}.mrow{gap:10px}.bkb .t1,.bkb .t2{font-size:10.5px}}
 </style>
 </head>
 <body>
@@ -658,8 +678,8 @@ const MON=["Jan","Feb","Mar","Apr","Mei","Jun","Jul","Agu","Sep","Okt","Nov","De
 /* ---------- animasi bantu ---------- */
 let io=null;
 function reveal(root){
-  const els=[...root.querySelectorAll(".rv,.fill,.ring,.pb,.fx")].filter(e=>!(mob()&&e.closest(".acc")));
-  if(mob())root.querySelectorAll(".acc.open .rin").forEach(e=>e.classList.add("in"));
+  const els=[...root.querySelectorAll(".rv,.fill,.ring,.pb,.fx")].filter(e=>!accOn(e.closest(".acc")));
+  root.querySelectorAll(".acc.open").forEach(a=>{if(accOn(a))a.querySelector(".rin").classList.add("in")});
   if(RM||!("IntersectionObserver" in window)){els.forEach(e=>e.classList.add("in"));root.querySelectorAll("[data-to]").forEach(c=>c.textContent=fmt(+c.dataset.to,+c.dataset.d||0));return}
   io&&io.disconnect();
   io=new IntersectionObserver((es)=>es.forEach(e=>{if(!e.isIntersecting)return;const t=e.target;t.classList.add("in");io.unobserve(t);t.querySelectorAll("[data-to]").forEach(count);if(t.dataset.to)count(t)}),{threshold:.12,rootMargin:"0px 0px -30px 0px"});
@@ -671,11 +691,12 @@ function count(el){if(el.dataset.done)return;el.dataset.done=1;const to=+el.data
 const cu=(v,d=1)=>`<span data-to="${v}" data-d="${d}">${fmt(v,d)}</span>`;
 
 /* ---------- akordeon per pelari (HP) ---------- */
-function syncAcc(root){root.querySelectorAll(".acc").forEach(a=>{a.querySelector(".rin").inert=mob()&&!a.classList.contains("open")})}
+const accOn=(a)=>!!a&&(mob()||a.classList.contains("dblk"));
+function syncAcc(root){root.querySelectorAll(".acc").forEach(a=>{a.querySelector(".rin").inert=accOn(a)&&!a.classList.contains("open")})}
 function setAcc(a,o){const rin=a.querySelector(".rin"),k=a.dataset.k;a.classList.toggle("open",o);a.querySelector(".tgl").setAttribute("aria-expanded",o);rin.inert=!o;o?openSet.add(k):openSet.delete(k);clearTimeout(a._t);
   if(o)a._t=setTimeout(()=>{rin.classList.add("in");rin.querySelectorAll("[data-to]").forEach(c=>{delete c.dataset.done;count(c)})},RM?0:260);
   else a._t=setTimeout(()=>rin.classList.remove("in"),RM?0:700)}
-document.addEventListener("click",(e)=>{const t=e.target.closest(".tgl");if(!t||!mob())return;const a=t.closest(".acc");if(a)setAcc(a,!a.classList.contains("open"))});
+document.addEventListener("click",(e)=>{const t=e.target.closest(".tgl");if(!t)return;const a=t.closest(".acc");if(accOn(a))setAcc(a,!a.classList.contains("open"))});
 MQ.addEventListener("change",()=>{if(cur==="home")home();else if(cur==="individu")dash()});
 const isMe=(r)=>!!me&&r.name===me;
 const miniSum=(r)=>{const tg=r.target,w=tg?Math.min(100,r.weekKm/tg.km*100):0;return `<span class="mini"><span><b>${km(r.weekKm)}</b>${tg?" / "+km(tg.km)+" km":" km"}</span>${tg?`<i><u style="--w:${w.toFixed(0)}%"></u></i>`:""}</span>`};
@@ -726,7 +747,7 @@ function home(){
   const dnow=new Date(Date.now()+7*36e5),di=(dnow.getUTCDay()+6)%7,strip=`<div class="days" aria-hidden="true">${DN.map((n,i)=>`<span class="${i<di?"past":i===di?"now":""}"><b>${n}</b></span>`).join("")}</div>`;
   if(!data||!data.rows.length){body.innerHTML='<div class="empty">Belum ada pelari. Tekan “Sambungkan Strava” untuk jadi yang pertama.</div>';return}
   const blocks=[...data.rows].sort((a,b)=>(isMe(b)?1:0)-(isMe(a)?1:0)||((a.plans&&a.plans[data.weekStart])?0:1)-((b.plans&&b.plans[data.weekStart])?0:1)||a.name.localeCompare(b.name)).map((r,i)=>{const s=status(r),p=r.plans&&r.plans[data.weekStart],sm=planSum(p),tm=todayMenu(r),k="w"+r.id,op=openSet.has(k);
-    return `<article class="dblk acc${op?" open":""}" data-k="${k}" style="--i:${Math.min(i,4)}"><button type="button" class="tgl" aria-expanded="${op}"><span class="dbh"><span class="nm"><span>${esc(r.name)}${isMe(r)?'<span class="me">Kamu</span>':""}</span><span class="chip ${s.c}"><span>${s.t}</span></span></span>${tm?`<span class="tdy">${tm}</span>`:""}</span>${miniSum(r)}<span class="chv" aria-hidden="true"></span></button><div class="roll"><div class="rin fx"><div class="brksum">${p?`<span>Menu minggu ini: <b>${km(sm.km)} km</b> · <b>${sm.n}</b> sesi</span>`:"<span>Coach belum mengisi menu minggu ini.</span>"}</div>${dayGrid(r)}${mileBar(r,s)}</div></div></article>`}).join("");
+    return `<article class="dblk acc${op?" open":""}" data-k="${k}" style="--i:${Math.min(i,4)}"><button type="button" class="tgl" aria-expanded="${op}"><span class="dbh"><span class="nm"><span>${esc(r.name)}${isMe(r)?'<span class="me">Kamu</span>':""}</span><span class="chip ${s.c}"><span>${s.t}</span></span></span>${tm?`<span class="tdy">${tm}</span>`:""}</span><span class="mrow">${miniSum(r)}<span class="bkb"><span class="t1">Lihat breakdown</span><span class="t2">Tutup</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></span></span></button><div class="roll"><div class="rin fx"><div class="brksum">${p?`<span>Menu minggu ini: <b>${km(sm.km)} km</b> · <b>${sm.n}</b> sesi</span>`:"<span>Coach belum mengisi menu minggu ini.</span>"}</div>${dayGrid(r)}${mileBar(r,s)}</div></div></article>`}).join("");
   const rows=[...data.rows].map(r=>({r,s:status(r)})).sort((a,b)=>(b.r.target?1:0)-(a.r.target?1:0)||b.s.pct-a.s.pct||b.r.weekKm-a.r.weekKm);
   const withT=rows.filter(x=>x.r.target),totKm=data.rows.reduce((s,r)=>s+r.weekKm,0),totT=withT.reduce((s,x)=>s+x.r.target.km,0),
         totKmT=withT.reduce((s,x)=>s+x.r.weekKm,0),sess=data.rows.reduce((s,r)=>s+r.weekRuns,0),done=withT.filter(x=>x.s.c==="done").length,
