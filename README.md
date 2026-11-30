@@ -22,3 +22,12 @@ Tombol "Obrol" mengambang di semua halaman. Nama pengirim otomatis = nama Strava
 
 ## Aplikasi (PWA)
 Situs bisa dipasang sebagai aplikasi di HP dan desktop (manifest + service worker + ikon di `public/icons`). Hanya berfungsi di alamat https (Netlify). Tombol ikon unduh di header muncul otomatis di Chrome/Edge/Android; di iPhone: Safari → Bagikan → Tambah ke Layar Utama. Setelah mengubah `index.html`, aplikasi mengambil versi baru saat dibuka dengan internet (naikkan `V` di `public/sw.js` bila perlu memaksa pembersihan cache).
+
+## Update v3
+- **Input HP**: km boleh pakai `.` atau `,`; pace cukup ketik angka (`530` otomatis jadi `5:30`; `5.30`/`5,30` juga diterima).
+- **Riwayat dari 1 November 2026**: `SEASON_START` otomatis dibatasi maksimal 1 Nov. Saat pertama dibuka setelah deploy, data semua pelari ditarik ulang dari 1 Nov (otomatis, tanpa sambung ulang).
+- **Race Event** (menu Coach, bagian atas): nama, tanggal (+ sampai tanggal opsional), jenis (Road Label / Major / Non-Major). Muncul otomatis di header Weekly (Event Terdekat) dan Kalender. Data tersimpan di Blobs (bukan lagi di kode).
+- **Daftar event**: klik kartu event -> pilih 5K / 10K / HM / FM -> Daftar (perlu Strava tersambung; nama otomatis). Rincian peserta per kategori tampil di kartu.
+- **Menu harian "Race Event"**: pilih jenis Race Event + isi Nama Event; tampil di Weekly dan Kalender beserta nama pelari.
+- **HP**: Weekly Tracker dan Data Individu per pelari bisa dibuka/tutup (menu hari ini tetap tampil); Data Individu dibuka dengan animasi kertas digulung. Pelari yang login Strava otomatis di urutan pertama.
+File baru: `netlify/functions/event.mjs`, `event-reg.mjs`.
