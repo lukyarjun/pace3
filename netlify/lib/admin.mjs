@@ -22,7 +22,7 @@ export function isAdmin(req) {
 
 
 // Menu latihan mingguan: plans[athleteId][weekMonday] = [7 hari: {t,km,pace,note} | null]
-export const RUN_TYPES = ["easy", "tempo", "interval", "long", "recovery", "fartlek", "hill", "prog", "race", "cross", "strength", "rest"];
+export const RUN_TYPES = ["easy", "tempo", "interval", "long", "recovery", "fartlek", "hill", "prog", "race", "raceevent", "cross", "strength", "rest"];
 export const getPlans = async () => (await getStore("liga-lari").get("plans", { type: "json" })) || {};
 export const savePlans = (p) => getStore("liga-lari").setJSON("plans", p);
 
@@ -37,3 +37,24 @@ export function sessionFrom(req) {
   const m = (req.headers.get("cookie") || "").match(/(?:^|;\s*)p3s=([^;]+)/);
   return m ? readSigned(decodeURIComponent(m[1])) : null;
 }
+
+// Pace dari HP bisa berupa 5:30, 5.30, 5,30 atau 530 -> selalu jadi m:dd ("" bila tidak valid)
+export function normPace(v) {
+  let s = String(v || "").trim().replace(/[.,;\s]+/g, ":");
+  if (/^\d{3,4}$/.test(s)) s = s.slice(0, -2) + ":" + s.slice(-2);
+  return /^\d{1,2}:[0-5]\d$/.test(s) ? s : "";
+}
+export const normKm = (v) => Math.round(Number(String(v ?? "").replace(",", ".")) * 10) / 10;
+
+// Race event (diisi coach). Jenis: label = Road Label, major = Major, nonmajor = Non-Major
+export const EVENT_TYPES = ["label", "major", "nonmajor"];
+export const EVENT_CATS = ["5K", "10K", "HM", "FM"];
+const DEFAULT_EVENTS = [
+  { id: "bfi-run", n: "BFI Run", s: "2027-05-30", e: "2027-05-30", type: "" },
+  { id: "jakim", n: "Jakim", s: "2027-06-12", e: "2027-06-13", type: "" },
+];
+export const getEvents = async () => (await getStore("liga-lari").get("events", { type: "json" })) || DEFAULT_EVENTS;
+export const saveEvents = (e) => getStore("liga-lari").setJSON("events", e);
+// pendaftaran: regs[eventId][athleteId] = "5K" | "10K" | "HM" | "FM"
+export const getRegs = async () => (await getStore("liga-lari").get("evregs", { type: "json" })) || {};
+export const saveRegs = (r) => getStore("liga-lari").setJSON("evregs", r);

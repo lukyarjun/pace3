@@ -1,5 +1,5 @@
 import { getMeta, listAthletes, syncAll, seasonStartTs } from "../lib/strava.mjs";
-import { getPlans } from "../lib/admin.mjs";
+import { getPlans, getEvents, getRegs } from "../lib/admin.mjs";
 
 const STALE_MS = 30 * 60 * 1000;
 const FORCE_MS = 5 * 60 * 1000;
@@ -15,7 +15,8 @@ export default async (req) => {
   const force = new URL(req.url).searchParams.has("refresh");
   let meta = await getMeta();
   const age = Date.now() - (meta.lastSync || 0);
-  if (age > STALE_MS || (force && age > FORCE_MS)) {
+  const need = (await listAthletes()).some((a) => a.from !== seasonStartTs()); // data lama belum ditarik dari 1 Nov
+  if (need || age > STALE_MS || (force && age > FORCE_MS)) {
     try { await syncAll(); meta = await getMeta(); } catch {}
   }
 
@@ -72,14 +73,21 @@ export default async (req) => {
       avg4: avg4 === null ? null : r1(avg4),
       weeks: wkKeys.map((k) => ({ k, km: r1((weeks[k]?.m || 0) / 1000), n: weeks[k]?.n || 0 })),
       target: tg ? { km: tg.km, runs: tg.runs || null, note: tg.note || "" } : null,
-      plans: { [thisKey]: plans[String(a.id)]?.[thisKey] || null, [nextKey]: plans[String(a.id)]?.[nextKey] || null },
+      plans: plans[String(a.id)] || {},
       days: Object.fromEntries(Object.entries(days).map(([k, v]) => [k, [Math.round(v[0] * 100) / 100, v[1]]])),
       error: !!a.error,
     };
   });
 
+  const names = Object.fromEntries(rows.map((r) => [String(r.id), r.name]));
+  const regs = await getRegs();
+  const events = (await getEvents()).map((e) => ({
+    ...e,
+    reg: Object.entries(regs[e.id] || {}).filter(([id]) => names[id]).map(([id, cat]) => ({ id: Number(id), name: names[id], cat })),
+  }));
+
   return Response.json(
-    { season: process.env.SEASON_NAME || "Pace3", start: new Date(seasonStartTs() * 1000).toISOString(), weekStart: thisKey, lastSync: meta.lastSync || null, rows },
+    { events, season: process.env.SEASON_NAME || "Pace3", start: new Date(seasonStartTs() * 1000).toISOString(), weekStart: thisKey, lastSync: meta.lastSync || null, rows },
     { headers: { "Cache-Control": "no-store" } }
   );
 };

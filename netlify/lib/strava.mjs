@@ -3,8 +3,10 @@ import { getStore } from "@netlify/blobs";
 const store = () => getStore("liga-lari");
 const RUN_TYPES = new Set(["Run", "TrailRun", "VirtualRun", "Walk"]);
 
+// Riwayat dimulai 1 November 2026 (kalau SEASON_START di Netlify lebih baru, tetap dipakai 1 Nov)
+const HISTORY_START = "2026-11-01";
 export const seasonStartTs = () =>
-  Math.floor(new Date(process.env.SEASON_START || "2026-11-09").getTime() / 1000);
+  Math.floor(Math.min(new Date(process.env.SEASON_START || HISTORY_START).getTime(), new Date(HISTORY_START).getTime()) / 1000);
 
 export async function getMeta() {
   return (await store().get("meta", { type: "json" })) || {};
@@ -83,9 +85,9 @@ export async function syncAthlete(a) {
       }
       if (batch.length < 200) break;
     }
-    a = { ...a, runs, types, error: null };
+    a = { ...a, runs, types, from: after, error: null };
   } catch (e) {
-    a = { ...a, error: String(e.message || e) };
+    a = { ...a, from: seasonStartTs(), error: String(e.message || e) };
   }
   await saveAthlete(a);
   return a;

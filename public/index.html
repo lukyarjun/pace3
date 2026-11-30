@@ -428,6 +428,98 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
   #intro .i1{display:none}#intro .w,#intro .isil,#intro .iq{transform:none;opacity:1}#intro .bar{transform:none}#intro .isil{height:min(60vh,560px)}.hero h1 .w,.ev,.evh,.evbtn,.scue{transform:none;opacity:1}.ph{clip-path:none}.rv{opacity:1;transform:none}
   .fill{width:var(--w)}.dbar u{width:var(--w)}.ring .vl,.rg .vl{stroke-dasharray:var(--p) 100}.wc i{transform:none}.pb{transform:none}.tape .pin,.tape .pv{left:var(--v)}
 }
+
+/* ---------- v3: akordeon HP, event, race event ---------- */
+@keyframes cin{from{opacity:0;transform:translateY(22px)}}
+.dblk,.pcard{animation:cin .6s var(--ez) both;animation-delay:calc(var(--i,0)*70ms)}
+.tgl{display:block;width:100%;background:none;border:0;padding:0;margin:0;text-align:left;color:inherit;font:inherit;cursor:default;-webkit-tap-highlight-color:transparent}
+.tgl .chv,.tgl .mini,.curl{display:none}
+.me{display:inline-block;font-size:9.5px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;padding:2px 7px;background:var(--bk);color:var(--or);vertical-align:middle;margin-left:8px;transform:skewX(-10deg)}
+.pcard .me{background:var(--or);color:var(--bk)}
+.tdy2{display:block;margin:-8px 0 14px;font-size:12.5px;font-weight:700;color:#ffffffaa}.tdy2 b{color:#fff}
+.tp.rev{background:#E8350F;color:#fff}.tp.rev::before{content:"★ "}
+.dev{font-size:11.5px;font-weight:800;color:#C2290A;overflow-wrap:anywhere}
+.pday .pev{grid-column:2/-1}
+.pday .pev:not([hidden]){display:block}
+.psum li .evn2{color:#C2290A;font-weight:800}
+/* event */
+.ev{cursor:pointer;font:inherit;color:#fff;text-align:left;width:100%}
+.ev:hover{background:#ffffff1a}.ev:focus-visible{outline:2px solid var(--or);outline-offset:2px}
+.evn{min-width:0;flex:1}
+.evt{display:inline-block;font-style:normal;font-size:9px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;padding:2px 6px;border:1.5px solid var(--or);color:var(--or);margin-left:6px;vertical-align:middle}
+.evt.major{background:var(--or);color:var(--bk)}
+.evgo{flex:none;font-size:10px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#ffffff99}
+.evm{position:fixed;inset:0;z-index:90;display:flex;align-items:center;justify-content:center;padding:18px;background:#0b0b0cb8;opacity:0;transition:opacity .3s}
+.evm.on{opacity:1}.evm[hidden]{display:none}
+.evp{position:relative;width:min(100%,480px);max-height:calc(100svh - 36px);overflow:auto;background:var(--bk);color:#fff;padding:26px 24px 24px;clip-path:polygon(0 0,calc(100% - 34px) 0,100% 34px,100% 100%,0 100%);transform:translateY(24px);transition:transform .45s var(--ez)}
+.evm.on .evp{transform:none}
+.evp::after{content:"";position:absolute;top:0;right:0;width:34px;height:34px;background:var(--or);clip-path:polygon(0 0,100% 100%,0 100%)}
+.evx{position:absolute;top:10px;right:42px;background:none;border:0;color:#fff;font-size:26px;line-height:1;padding:4px 8px}
+.evp h3{margin:0 0 6px;font:900 clamp(26px,6vw,34px)/1 var(--d);font-style:italic;text-transform:uppercase;padding-right:40px}
+.evp .em{font-size:12.5px;font-weight:700;color:#ffffffbb;display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center}.evp .em b{color:var(--or);letter-spacing:.1em;text-transform:uppercase;font-size:11px}
+.evp h4{margin:20px 0 10px;font-size:10.5px;font-weight:800;letter-spacing:.2em;text-transform:uppercase;color:#ffffff88}
+.cats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.cat{background:#ffffff12;border:2px solid transparent;color:#fff;padding:10px 4px 8px;text-align:center;font:inherit;transition:background .2s,border-color .2s,transform .2s var(--ez)}
+.cat b{display:block;font:900 22px/1 var(--d);font-style:italic}.cat span{display:block;font-size:9.5px;font-weight:700;color:#ffffff99;margin-top:4px;letter-spacing:.04em}
+.cat:hover{transform:translateY(-2px)}.cat[aria-pressed=true]{background:var(--or);border-color:var(--or);color:var(--bk)}.cat[aria-pressed=true] span{color:#0b0b0cbb}
+.eact{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px;align-items:center}
+.egb{display:inline-flex;align-items:center;justify-content:center;background:var(--or);color:var(--bk);border:0;padding:12px 20px;font:800 13px var(--f);letter-spacing:.1em;text-transform:uppercase;transform:skewX(-10deg);text-decoration:none}
+.egb>span{display:block;transform:skewX(10deg)}.egb:disabled{opacity:.4}
+.egb.gh{background:transparent;color:#fff;box-shadow:inset 0 0 0 2px #ffffff55}
+.ebk{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.ec{background:#ffffff0d;padding:9px 11px;border-top:2px solid #ffffff22;min-width:0}.ec.has{border-top-color:var(--or)}
+.ec b{font:900 15px/1 var(--d);font-style:italic}.ec>span{font-size:10px;font-weight:700;color:#ffffff88;margin-left:6px}
+.ec p{margin:6px 0 0;font-size:11px;line-height:1.5;color:#ffffffcc;font-weight:600;overflow-wrap:anywhere}.ec p.no{color:#ffffff55}
+.ec p em{font-style:normal;color:#ffffff77}
+/* kalender */
+.cd{position:relative}
+.cd.rc::after{content:"";position:absolute;top:0;right:0;border-style:solid;border-width:0 16px 16px 0;border-color:transparent var(--or) transparent transparent}
+.dd .rce{border-left:3px solid var(--or);background:#ffffff14;padding:8px 12px;margin:10px 0;display:block}
+.dd .rce b{display:block;color:var(--or);font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;margin:0}
+.dd .rce strong{font:900 18px/1.2 var(--d);font-style:italic;text-transform:uppercase}
+.dd .rce small{display:block;margin-top:4px;font-size:11.5px;line-height:1.5;color:#ffffffcc;font-weight:600}
+.lg .lrc i{background:var(--or);clip-path:polygon(0 0,100% 0,100% 100%)}
+/* coach: race event */
+.cev{background:#fff;border-left:6px solid var(--or);padding:20px;margin-bottom:18px}
+.cev h3{margin:0 0 6px;font-size:clamp(24px,3vw,32px)}.cev h3 em{color:var(--or);font-style:inherit}
+.cev>p{margin:0 0 12px;color:var(--mut);font-size:13px}
+.cevr{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;padding:9px 0;border-top:1px solid var(--ln);font-size:13.5px}
+.cevr b{font-weight:800}.cevr>span{color:var(--mut);font-weight:600}.cevr .evt{margin:0;border-color:var(--or);color:#B33A0B}.cevr .evt.major{color:var(--bk)}
+.cevr .sp{margin-left:auto;display:flex;gap:8px}.cevr button{background:none;border:0;font-weight:800;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--bk);padding:6px 4px;text-decoration:underline;text-decoration-color:var(--or);text-decoration-thickness:2px}
+.cevf{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr) minmax(0,1fr) minmax(0,1fr) auto;gap:8px;align-items:end;margin-top:12px;padding-top:14px;border-top:2px solid var(--bk)}
+.cevf label{display:block;font-size:10px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--mut)}
+.cevf input,.cevf select{display:block;width:100%;margin-top:4px;background:#fff;border:2px solid var(--ln);padding:9px 10px;font:600 14px var(--f);border-radius:0;color:var(--bk)}.cevf input:focus,.cevf select:focus{border-color:var(--or);outline:0}
+@media (max-width:760px){.cevf{grid-template-columns:1fr 1fr}.cevf .lb1,.cevf .lb4,.cevf>.btn{grid-column:1/-1}.evm{align-items:flex-end;padding:0}.evp{width:100%;max-height:90svh;transform:translateY(100%);clip-path:polygon(0 0,calc(100% - 34px) 0,100% 34px,100% 100%,0 100%)}.cats{gap:6px}}
+/* HP: akordeon per pelari */
+@media (max-width:760px){
+  .tgl{cursor:pointer;position:relative;padding-right:40px}
+  .tgl .chv{display:block;position:absolute;right:0;top:2px;width:30px;height:30px;border-radius:50%;background:var(--bk);transition:transform .45s var(--ez),background .3s}
+  .tgl .chv::before{content:"";position:absolute;left:10px;top:9px;width:8px;height:8px;border:solid var(--or);border-width:0 3px 3px 0;transform:rotate(45deg)}
+  .acc.open .tgl .chv{transform:rotate(180deg);background:var(--or)}.acc.open .tgl .chv::before{border-color:var(--bk)}
+  .pcard .tgl .chv{background:#ffffff1f;top:0}.pcard.open .tgl .chv{background:var(--or)}
+  .dbh{display:block}.dbh .nm{display:flex}.dbh .tdy{display:block;margin:7px 0 0}
+  .tgl .mini{display:flex;align-items:center;gap:10px;margin-top:9px;font-size:12px;font-weight:700;color:var(--mut)}.mini b{font:900 18px/1 var(--d);font-style:italic;color:var(--bk)}
+  .mini i{flex:1;height:5px;background:var(--bg);position:relative;overflow:hidden}.mini i u{position:absolute;inset:0 auto 0 0;background:var(--or);width:var(--w)}
+  .pcard .mini{color:#ffffff99}.pcard .mini b{color:#fff}.pcard .mini i{background:#ffffff26}
+  .pcard .ph2{margin-bottom:14px}.pcard .tdy2{margin:-4px 0 0}
+  .roll{display:grid;grid-template-rows:0fr;transition:grid-template-rows .6s var(--ez)}.acc.open .roll{grid-template-rows:1fr}
+  .rin{overflow:hidden;min-height:0}
+  .dblk .rin{padding-top:2px}
+  .dblk .roll{margin-top:0}
+  .acc.open .roll .rin{padding-bottom:2px}
+  .acc:not(.open) .dblk{}
+  .pcard .roll{transition-duration:.9s;transition-timing-function:cubic-bezier(.45,.05,.2,1)}
+  .pcard .rin>.pmain{margin-top:16px}
+  .curl{display:block;position:relative;height:15px;margin:14px -4px 0;border-radius:8px;background:linear-gradient(180deg,#fff 0,#f1ede2 28%,#c9c3b3 66%,#f6f3ea 100%);box-shadow:0 7px 12px #0009,inset 0 -2px 3px #0003;transition:transform .9s cubic-bezier(.45,.05,.2,1)}
+  .curl::before,.curl::after{content:"";position:absolute;top:-1px;bottom:-1px;width:15px;border-radius:50%;background:radial-gradient(circle at 50% 50%,#8d8777 0 18%,#e9e4d6 20% 40%,#b9b3a2 42% 60%,#f3efe4 62%)}
+  .curl::before{left:-5px}.curl::after{right:-5px}
+  .pcard.open .curl{transform:translateY(0) rotate(0deg)}
+  .pcard:not(.open) .curl{animation:curlHint 2.6s ease-in-out infinite}
+  @keyframes curlHint{0%,100%{transform:none}50%{transform:translateY(3px)}}
+  .pcard .rin{padding:0 2px}
+}
+@media (min-width:761px){.rin[inert]{pointer-events:auto}}
+@media (prefers-reduced-motion:reduce){.dblk,.pcard{animation:none}.roll,.curl{transition:none!important;animation:none!important}.evm,.evp{transition:none}}
 </style>
 </head>
 <body>
@@ -543,6 +635,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
   <form id="cform" hidden><input id="cinput" maxlength="240" placeholder="Tulis pesan..." aria-label="Pesan" autocomplete="off"><button class="btn" type="submit"><span>Kirim</span></button></form>
   <div id="clogin" class="clogin"><p>Nama obrolan otomatis pakai nama Strava-mu.</p><a class="btn" href="/api/login"><span>Sambungkan Strava</span></a></div>
 </aside>
+<div id="evm" class="evm" hidden><div class="evp" role="dialog" aria-modal="true" aria-labelledby="evt"></div></div>
 <div id="toast" class="toast" role="status"></div>
 
 <script>
@@ -556,21 +649,36 @@ const dur=(s)=>{const h=Math.floor(s/3600),m=Math.floor(s%3600/60);return h?h+"j
 const MSG={ok:"Strava tersambung. Lari kamu sudah masuk Pace3.",ditolak:"Sambungan dibatalkan. Tekan “Sambungkan Strava” lagi untuk ikut.","izin-kurang":"Izin membaca aktivitas belum dicentang. Sambungkan lagi dan centang izin aktivitas.",penuh:"Kuota peserta sudah penuh.",gagal:"Gagal menyambung ke Strava. Coba lagi sebentar lagi."};
 let data=null,sort={k:"km",d:-1},token=null;
 try{token=sessionStorage.getItem("p3-tk")}catch{}
+const MQ=matchMedia("(max-width:760px)"),mob=()=>MQ.matches,openSet=new Set();
+const kv=(v)=>{const n=parseFloat(String(v||"").replace(",","."));return isNaN(n)?0:n};
+const normP=(v)=>{let t=String(v||"").trim().replace(/[.,;\s]+/g,":");if(/^\d{3,4}$/.test(t))t=t.slice(0,-2)+":"+t.slice(-2);return t};
+const fixP=(v)=>{const d=String(v||"").replace(/\D/g,"").slice(0,4);return d.length>=3?d.slice(0,-2)+":"+d.slice(-2):d};
 const MON=["Jan","Feb","Mar","Apr","Mei","Jun","Jul","Agu","Sep","Okt","Nov","Des"];
 
 /* ---------- animasi bantu ---------- */
 let io=null;
 function reveal(root){
-  const els=[...root.querySelectorAll(".rv,.fill,.ring,.pcard,.pb")];
+  const els=[...root.querySelectorAll(".rv,.fill,.ring,.pb,.fx")].filter(e=>!(mob()&&e.closest(".acc")));
+  if(mob())root.querySelectorAll(".acc.open .rin").forEach(e=>e.classList.add("in"));
   if(RM||!("IntersectionObserver" in window)){els.forEach(e=>e.classList.add("in"));root.querySelectorAll("[data-to]").forEach(c=>c.textContent=fmt(+c.dataset.to,+c.dataset.d||0));return}
   io&&io.disconnect();
   io=new IntersectionObserver((es)=>es.forEach(e=>{if(!e.isIntersecting)return;const t=e.target;t.classList.add("in");io.unobserve(t);t.querySelectorAll("[data-to]").forEach(count);if(t.dataset.to)count(t)}),{threshold:.12,rootMargin:"0px 0px -30px 0px"});
   els.forEach(e=>io.observe(e));
-  root.querySelectorAll("[data-to]").forEach(c=>{if(!c.closest(".rv,.pcard,.ring,.pb"))count(c)});
+  root.querySelectorAll("[data-to]").forEach(c=>{if(!c.closest(".rv,.pcard,.ring,.pb,.fx,.acc"))count(c)});
 }
 function count(el){if(el.dataset.done)return;el.dataset.done=1;const to=+el.dataset.to,d=+el.dataset.d||0,t0=performance.now(),D=1300;
   const f=(t)=>{const p=Math.min(1,(t-t0)/D),e=1-Math.pow(1-p,4);el.textContent=fmt(to*e,d);if(p<1)requestAnimationFrame(f)};requestAnimationFrame(f)}
 const cu=(v,d=1)=>`<span data-to="${v}" data-d="${d}">${fmt(v,d)}</span>`;
+
+/* ---------- akordeon per pelari (HP) ---------- */
+function syncAcc(root){root.querySelectorAll(".acc").forEach(a=>{a.querySelector(".rin").inert=mob()&&!a.classList.contains("open")})}
+function setAcc(a,o){const rin=a.querySelector(".rin"),k=a.dataset.k;a.classList.toggle("open",o);a.querySelector(".tgl").setAttribute("aria-expanded",o);rin.inert=!o;o?openSet.add(k):openSet.delete(k);clearTimeout(a._t);
+  if(o)a._t=setTimeout(()=>{rin.classList.add("in");rin.querySelectorAll("[data-to]").forEach(c=>{delete c.dataset.done;count(c)})},RM?0:260);
+  else a._t=setTimeout(()=>rin.classList.remove("in"),RM?0:700)}
+document.addEventListener("click",(e)=>{const t=e.target.closest(".tgl");if(!t||!mob())return;const a=t.closest(".acc");if(a)setAcc(a,!a.classList.contains("open"))});
+MQ.addEventListener("change",()=>{if(cur==="home")home();else if(cur==="individu")dash()});
+const isMe=(r)=>!!me&&r.name===me;
+const miniSum=(r)=>{const tg=r.target,w=tg?Math.min(100,r.weekKm/tg.km*100):0;return `<span class="mini"><span><b>${km(r.weekKm)}</b>${tg?" / "+km(tg.km)+" km":" km"}</span>${tg?`<i><u style="--w:${w.toFixed(0)}%"></u></i>`:""}</span>`};
 
 /* ---------- status vs target ---------- */
 const weekFrac=()=>{const w=new Date(Date.now()+7*36e5),di=(w.getUTCDay()+6)%7;return Math.max(.02,Math.min(1,(di+(w.getUTCHours()+w.getUTCMinutes()/60)/24)/7))};
@@ -587,7 +695,7 @@ function status(r){
 const weekLabel=()=>{if(!data||!data.weekStart)return "";const a=new Date(data.weekStart+"T00:00:00Z"),b=new Date(a.getTime()+6*864e5);return `${a.getUTCDate()} ${MON[a.getUTCMonth()]} – ${b.getUTCDate()} ${MON[b.getUTCMonth()]} ${b.getUTCFullYear()}`};
 
 /* ---------- Menu & breakdown harian ---------- */
-const TYPES={easy:["Easy Run","easy"],tempo:["Tempo Run","tempo"],interval:["Interval","int"],long:["Long Run","long"],recovery:["Recovery Run","easy"],fartlek:["Fartlek","tempo"],hill:["Hill Repeat","int"],prog:["Progression Run","tempo"],race:["Race Pace","int"],cross:["Cross Training","cross"],strength:["Strength","cross"],rest:["Rest","rest"]};
+const TYPES={easy:["Easy Run","easy"],tempo:["Tempo Run","tempo"],interval:["Interval","int"],long:["Long Run","long"],recovery:["Recovery Run","easy"],fartlek:["Fartlek","tempo"],hill:["Hill Repeat","int"],prog:["Progression Run","tempo"],race:["Race Pace","int"],raceevent:["Race Event","rev"],cross:["Cross Training","cross"],strength:["Strength","cross"],rest:["Rest","rest"]};
 const DN=["Sen","Sel","Rab","Kam","Jum","Sab","Min"];
 const addD=(k,n)=>new Date(Date.parse(k+"T00:00:00Z")+n*864e5).toISOString().slice(0,10);
 const todayKey=()=>new Date(Date.now()+7*36e5).toISOString().slice(0,10);
@@ -600,11 +708,11 @@ function dayGrid(r){
     else if(p&&pk>0){if(act>=pk*.9){st="Selesai";sc="ok"}else if(k>today){st="Akan datang"}else if(k===today){st="Hari ini";sc="td"}else{st=act>0?"Kurang":"Terlewat";sc="miss"}}
     else if(act>0){st="Lari";sc="ok"}else st=k>today?"":"–";
     const w=pk?Math.min(100,act/pk*100):act>0?100:0;
-    return `<div class="dcell${k===today?" today":""}"><div class="dh"><b>${n}</b><span>${+k.slice(8)}/${+k.slice(5,7)}</span></div><span class="tp ${cl}">${lab}</span>${p&&(pk||p.pace)?`<div class="dp">${pk?km(pk)+" km":""}${p.pace?` · ${p.pace}/km`:""}</div>`:""}${p&&p.note?`<div class="dn">${esc(p.note)}</div>`:""}<div class="da ${sc}"><b>${km(act)}</b> km<em>${st}</em></div><i class="dbar"><u style="--w:${w.toFixed(0)}%"></u></i></div>`}).join("");
+    return `<div class="dcell${k===today?" today":""}"><div class="dh"><b>${n}</b><span>${+k.slice(8)}/${+k.slice(5,7)}</span></div><span class="tp ${cl}">${lab}</span>${p&&(pk||p.pace)?`<div class="dp">${pk?km(pk)+" km":""}${p.pace?` · ${p.pace}/km`:""}</div>`:""}${p&&p.ev?`<div class="dev">★ ${esc(p.ev)}</div>`:""}${p&&p.note?`<div class="dn">${esc(p.note)}</div>`:""}<div class="da ${sc}"><b>${km(act)}</b> km<em>${st}</em></div><i class="dbar"><u style="--w:${w.toFixed(0)}%"></u></i></div>`}).join("");
   return `<div class="brkgrid">${cells}</div>`}
 function planSum(p){return p?{km:p.reduce((a,d)=>a+(d?d.km:0),0),n:p.filter(d=>d&&d.t!=="rest"&&d.km>0).length}:{km:0,n:0}}
 function targetFrom(p){const t=planSum(p);return t.km>0?{km:Math.round(t.km*10)/10,runs:t.n,note:""}:null}
-function todayMenu(r){const p=r.plans&&r.plans[data.weekStart],d=p&&p[(new Date(Date.now()+7*36e5).getUTCDay()+6)%7];if(!d)return "";const lab=(TYPES[d.t]||["–"])[0];return `Hari ini: <b>${lab}${d.km?" "+km(d.km)+" km":""}${d.pace?" @"+d.pace:""}</b>`}
+function todayMenu(r){const p=r.plans&&r.plans[data.weekStart],d=p&&p[(new Date(Date.now()+7*36e5).getUTCDay()+6)%7];if(!d)return "";const lab=(TYPES[d.t]||["–"])[0];return `Hari ini: <b>${lab}${d.ev?" · "+esc(d.ev):""}${d.km?" "+km(d.km)+" km":""}${d.pace?" @"+d.pace:""}</b>`}
 
 /* ---------- Halaman 1: mingguan vs target ---------- */
 function mileBar(r,s){
@@ -617,8 +725,8 @@ function home(){
   const body=$("#weekBody");
   const dnow=new Date(Date.now()+7*36e5),di=(dnow.getUTCDay()+6)%7,strip=`<div class="days" aria-hidden="true">${DN.map((n,i)=>`<span class="${i<di?"past":i===di?"now":""}"><b>${n}</b></span>`).join("")}</div>`;
   if(!data||!data.rows.length){body.innerHTML='<div class="empty">Belum ada pelari. Tekan “Sambungkan Strava” untuk jadi yang pertama.</div>';return}
-  const blocks=[...data.rows].sort((a,b)=>((a.plans&&a.plans[data.weekStart])?0:1)-((b.plans&&b.plans[data.weekStart])?0:1)||a.name.localeCompare(b.name)).map((r,i)=>{const s=status(r),p=r.plans&&r.plans[data.weekStart],sm=planSum(p),tm=todayMenu(r);
-    return `<article class="dblk rv" style="--i:${Math.min(i,4)}"><div class="dbh"><span class="nm"><span>${esc(r.name)}</span><span class="chip ${s.c}"><span>${s.t}</span></span></span>${tm?`<span class="tdy">${tm}</span>`:""}</div><div class="brksum">${p?`<span>Menu minggu ini: <b>${km(sm.km)} km</b> · <b>${sm.n}</b> sesi</span>`:"<span>Coach belum mengisi menu minggu ini.</span>"}</div>${dayGrid(r)}${mileBar(r,s)}</article>`}).join("");
+  const blocks=[...data.rows].sort((a,b)=>(isMe(b)?1:0)-(isMe(a)?1:0)||((a.plans&&a.plans[data.weekStart])?0:1)-((b.plans&&b.plans[data.weekStart])?0:1)||a.name.localeCompare(b.name)).map((r,i)=>{const s=status(r),p=r.plans&&r.plans[data.weekStart],sm=planSum(p),tm=todayMenu(r),k="w"+r.id,op=openSet.has(k);
+    return `<article class="dblk acc${op?" open":""}" data-k="${k}" style="--i:${Math.min(i,4)}"><button type="button" class="tgl" aria-expanded="${op}"><span class="dbh"><span class="nm"><span>${esc(r.name)}${isMe(r)?'<span class="me">Kamu</span>':""}</span><span class="chip ${s.c}"><span>${s.t}</span></span></span>${tm?`<span class="tdy">${tm}</span>`:""}</span>${miniSum(r)}<span class="chv" aria-hidden="true"></span></button><div class="roll"><div class="rin fx"><div class="brksum">${p?`<span>Menu minggu ini: <b>${km(sm.km)} km</b> · <b>${sm.n}</b> sesi</span>`:"<span>Coach belum mengisi menu minggu ini.</span>"}</div>${dayGrid(r)}${mileBar(r,s)}</div></div></article>`}).join("");
   const rows=[...data.rows].map(r=>({r,s:status(r)})).sort((a,b)=>(b.r.target?1:0)-(a.r.target?1:0)||b.s.pct-a.s.pct||b.r.weekKm-a.r.weekKm);
   const withT=rows.filter(x=>x.r.target),totKm=data.rows.reduce((s,r)=>s+r.weekKm,0),totT=withT.reduce((s,x)=>s+x.r.target.km,0),
         totKmT=withT.reduce((s,x)=>s+x.r.weekKm,0),sess=data.rows.reduce((s,r)=>s+r.weekRuns,0),done=withT.filter(x=>x.s.c==="done").length,
@@ -631,7 +739,7 @@ function home(){
     ${totT?`<div class="ring rv" style="--p:${Math.min(100,pctT*100).toFixed(1)}"><svg viewBox="0 0 120 120" aria-hidden="true"><circle class="tk" cx="60" cy="60" r="52" pathLength="100"/><circle class="vl" cx="60" cy="60" r="52" pathLength="100"/></svg><div class="pc"><div><b>${Math.round(pctT*100)}%</b><br><span>dari target</span></div></div></div>`:""}</div>`;
   const legend=`<div class="lgd"><span><i style="background:var(--or)"></i>Capaian minggu ini</span><span><i style="background:var(--bk)"></i>Garis target</span><span><i style="border-left:3px dotted var(--bk);width:0;height:10px"></i>Posisi ideal hari ini</span></div>`;
   body.innerHTML=strip+team+`<div class="sech"><h3 class="disp">Target & menu <em>harian</em></h3><span>Senin–Minggu · jenis latihan, km, dan target pace dari coach. Total mileage tiap pelari ada di bawah menunya.</span></div>`+legend+blocks;
-  reveal(body);
+  syncAcc(body);reveal(body);
 }
 
 /* ---------- Individu ---------- */
@@ -640,37 +748,48 @@ const paceTape=(label,p)=>{const v=p?Math.max(0,Math.min(1,(480-p)/300))*100:0;
 function dash(){
   const board=$("#board");
   if(!data||!data.rows.length){board.innerHTML='<div class="empty">Belum ada pelari.</div>';return}
-  const rows=[...data.rows].sort((a,b)=>a.name.localeCompare(b.name));
+  const rows=[...data.rows].sort((a,b)=>(isMe(b)?1:0)-(isMe(a)?1:0)||a.name.localeCompare(b.name));
   board.innerHTML=rows.map((r,i)=>{
     const s=status(r),tg=r.target,pct=tg?Math.min(100,r.weekKm/tg.km*100):0,wk=r.weeks||[],mx=Math.max(1,tg?tg.km:0,...wk.map(x=>x.km));
     const chart=wk.length?`<div class="wchart" role="img" aria-label="Kilometer per minggu: ${wk.map(x=>km(x.km)).join(", ")}">${tg?`<div class="wtg" style="--b:${(tg.km/mx*80).toFixed(1)}px"></div>`:""}${wk.map((x,j)=>{const cur=j===wk.length-1,hit=tg&&x.km>=tg.km&&!cur,d=x.k.split("-");
       return `<div class="wc" style="--j:${j}"><i class="${cur?"cur":hit?"hit":""}" style="--h:${(x.km/mx*80).toFixed(1)}px"></i><span>${+d[2]}/${+d[1]}</span></div>`}).join("")}</div>`:"";
-    return `<article class="pcard rv" style="--i:${i%6}">
-      <div class="ph2"><span class="av"><span>${esc(r.name[0]||"?")}</span></span><div class="n">${esc(r.name)}${r.error?' <span class="warn">· sambungkan ulang Strava</span>':""}<small>${tg?s.t:"Belum ada target"}</small></div></div>
-      <div class="pmain"><div class="bg">${cu(r.weekKm,1)}<small>${tg?"dari target "+km(tg.km)+" km":"km minggu ini"}</small></div>
+    const k="i"+r.id,op=openSet.has(k),tm=todayMenu(r);
+    return `<article class="pcard acc${op?" open":""}" data-k="${k}" style="--i:${i%6}">
+      <button type="button" class="tgl" aria-expanded="${op}"><span class="ph2"><span class="av"><span>${esc(r.name[0]||"?")}</span></span><span class="n">${esc(r.name)}${isMe(r)?'<span class="me">Kamu</span>':""}${r.error?' <span class="warn">· sambungkan ulang Strava</span>':""}<small>${tg?s.t:"Belum ada target"}</small></span></span>${tm?`<span class="tdy2">${tm}</span>`:""}${miniSum(r)}<span class="chv" aria-hidden="true"></span></button>
+      <div class="roll"><div class="rin fx"><div class="pmain"><div class="bg">${cu(r.weekKm,1)}<small>${tg?"dari target "+km(tg.km)+" km":"km minggu ini"}</small></div>
         ${tg?`<div class="rg" style="--p:${pct.toFixed(1)}"><svg viewBox="0 0 120 120" aria-hidden="true"><circle class="tk" cx="60" cy="60" r="50" pathLength="100"/><circle class="vl" cx="60" cy="60" r="50" pathLength="100"/></svg><b>${Math.round(r.weekKm/tg.km*100)}%</b></div>`:""}</div>
       ${tg&&(tg.note||tg.runs)?`<p class="cnote"><b>Coach</b>${tg.runs?`${r.weekRuns}/${tg.runs} sesi. `:""}${esc(tg.note||"")}</p>`:""}
-      <div class="sect"><h4><span>8 minggu terakhir</span><span>${r.avg4!=null?"rata² "+km(r.avg4)+" km":""}</span></h4>${chart||'<p class="hint">Belum ada data mingguan.</p>'}</div>
+      <div class="sect"><h4><span>Riwayat sejak 1 Nov</span><span>${r.avg4!=null?"rata² "+km(r.avg4)+" km":""}</span></h4>${chart||'<p class="hint">Belum ada data mingguan.</p>'}</div>
       <div class="sect"><h4><span>Kecepatan</span><span>cepat →</span></h4>${paceTape("Pace tercepat",r.bestPace)}<div class="tapel"><span>8:00</span><span>6:00</span><span>4:00</span><span>3:00</span></div>${paceTape("Pace rata-rata",r.pace)}</div>
-      <div class="sect"><div class="stats"><div>Total km<b>${km(r.km)}</b></div><div>Total lari<b>${r.runs}x</b></div><div>Terpanjang<b>${km(r.longest)} km</b></div><div>Waktu gerak<b>${dur(r.time)}</b></div></div></div></article>`}).join("");
+      <div class="sect"><div class="stats"><div>Total km<b>${km(r.km)}</b></div><div>Total lari<b>${r.runs}x</b></div><div>Terpanjang<b>${km(r.longest)} km</b></div><div>Waktu gerak<b>${dur(r.time)}</b></div></div></div></div></div><div class="curl" aria-hidden="true"></div></article>`}).join("");
+  syncAcc(board);
   reveal(board);
 }
 
 /* ---------- Kalender ---------- */
+const EVT={label:"Road Label",major:"Major",nonmajor:"Non-Major"};
 const WARNA=["#FF5A1F","#0B0B0C","#2F6BFF","#12A67A","#E7A900","#B4379B","#8A8A8A","#D93636","#12B5C9","#8A5A34"],BLN=["Januari","Februari","Maret","April","Mei","Juni","Juli","Agustus","September","Oktober","November","Desember"],HARI=["Minggu","Senin","Selasa","Rabu","Kamis","Jumat","Sabtu"];
 let cm=null,cd=null;
 function kal(){const rows=data?[...data.rows].sort((a,b)=>a.name.localeCompare(b.name)):[],w=new Date(Date.now()+7*36e5);
   if(!cm)cm={y:w.getUTCFullYear(),m:w.getUTCMonth()};
   const col=(r)=>WARNA[rows.indexOf(r)%WARNA.length],pad=(n)=>String(n).padStart(2,"0"),today=w.toISOString().slice(0,10);
-  $("#lg").innerHTML=rows.map(r=>`<span style="--c:${col(r)}"><i></i><span>${esc(r.name)}</span></span>`).join("")||'<span class="hint">Belum ada pelari.</span>';
+  $("#lg").innerHTML=rows.map(r=>`<span style="--c:${col(r)}"><i></i><span>${esc(r.name)}</span></span>`).join("")+'<span class="lrc"><i></i><span>Race Event</span></span>';
   $("#cb").textContent=BLN[cm.m]+" "+cm.y;
   const first=(new Date(Date.UTC(cm.y,cm.m,1)).getUTCDay()+6)%7,n=new Date(Date.UTC(cm.y,cm.m+1,0)).getUTCDate();
   let g=["Sen","Sel","Rab","Kam","Jum","Sab","Min"].map(x=>`<div class="wd">${x}</div>`).join("")+'<div class="cd e"></div>'.repeat(first);
-  for(let d=1;d<=n;d++){const k=cm.y+"-"+pad(cm.m+1)+"-"+pad(d),who=rows.filter(r=>r.days&&r.days[k]);
-    g+=`<button type="button" class="cd${k===today?" t":""}${k===cd?" on":""}" data-d="${k}"><span>${d}</span><span class="dt">${who.map(r=>`<i style="--c:${col(r)}"></i>`).join("")}</span></button>`}
+  for(let d=1;d<=n;d++){const k=cm.y+"-"+pad(cm.m+1)+"-"+pad(d),who=rows.filter(r=>r.days&&r.days[k]),rd=raceDay(k,rows);
+    g+=`<button type="button" class="cd${k===today?" t":""}${k===cd?" on":""}${rd.size?" rc":""}" data-d="${k}"${rd.size?' title="Race Event"':""}><span>${d}</span><span class="dt">${who.map(r=>`<i style="--c:${col(r)}"></i>`).join("")}</span></button>`}
   $("#cg").innerHTML=g;
-  const dd=$("#dd");if(!cd)return;const who=rows.filter(r=>r.days&&r.days[cd]),t=new Date(cd+"T00:00:00Z");
-  dd.innerHTML=`<h3>${HARI[t.getUTCDay()]}, ${t.getUTCDate()} ${BLN[t.getUTCMonth()]} ${t.getUTCFullYear()}</h3>`+(who.length?who.map(r=>`<p style="--c:${col(r)}"><i></i>${esc(r.name)}<b>${km(r.days[cd][0])} km${r.days[cd][1]>1?" · "+r.days[cd][1]+" lari":""}</b></p>`).join("")+`<p><b style="margin-left:0;color:#fff">Total ${km(who.reduce((s,r)=>s+r.days[cd][0],0))} km</b></p>`:'<p class="hint">Tidak ada yang lari di hari ini.</p>')}
+  const dd=$("#dd");if(!cd)return;const who=rows.filter(r=>r.days&&r.days[cd]),t=new Date(cd+"T00:00:00Z"),rd=raceDay(cd,rows);
+  const rce=[...rd.values()].map(x=>`<div class="rce"><b>★ Race Event${x.type&&EVT[x.type]?" · "+EVT[x.type]:""}</b><strong>${esc(x.name)}</strong>${x.names.length?`<small>${x.names.map(q=>esc(q.n)+(q.cat?" ("+q.cat+")":"")).join(", ")}</small>`:""}</div>`).join("");
+  dd.innerHTML=`<h3>${HARI[t.getUTCDay()]}, ${t.getUTCDate()} ${BLN[t.getUTCMonth()]} ${t.getUTCFullYear()}</h3>`+rce+(who.length?who.map(r=>`<p style="--c:${col(r)}"><i></i>${esc(r.name)}<b>${km(r.days[cd][0])} km${r.days[cd][1]>1?" · "+r.days[cd][1]+" lari":""}</b></p>`).join("")+`<p><b style="margin-left:0;color:#fff">Total ${km(who.reduce((s,r)=>s+r.days[cd][0],0))} km</b></p>`:rd.size?"":'<p class="hint">Tidak ada yang lari di hari ini.</p>')}
+// Race event pada tanggal k: dari daftar event (coach) + menu harian bertipe Race Event. Map<kunci, {name,type,names:[{n,cat}]}>
+function raceDay(k,rows){const m=new Map();
+  (data&&data.events||[]).filter(x=>k>=x.s&&k<=x.e).forEach(x=>m.set(x.n.toLowerCase(),{name:x.n,type:x.type,names:x.reg.map(g=>({n:g.name,cat:g.cat}))}));
+  const di=(new Date(k+"T00:00:00Z").getUTCDay()+6)%7,wk=addD(k,-di);
+  rows.forEach(r=>{const d=r.plans&&r.plans[wk]&&r.plans[wk][di];if(!d||d.t!=="raceevent")return;const key=(d.ev||"").trim().toLowerCase()||"race event";
+    const e=m.get(key)||(m.set(key,{name:d.ev||"Race Event",type:"",names:[]}),m.get(key));if(!e.names.some(q=>q.n===r.name))e.names.push({n:r.name,cat:""})});
+  return m}
 $("#cg").addEventListener("click",(e)=>{const b=e.target.closest(".cd[data-d]");if(b){cd=b.dataset.d;kal()}});
 $("#cp").addEventListener("click",()=>{cm.m--;if(cm.m<0){cm.m=11;cm.y--}kal()});
 $("#cx").addEventListener("click",()=>{cm.m++;if(cm.m>11){cm.m=0;cm.y++}kal()});
@@ -681,7 +800,7 @@ function planEditor(r){
   const opts='<option value="">— pilih menu —</option>'+Object.entries(TYPES).map(([k,v])=>`<option value="${k}">${v[0]}</option>`).join("");
   const block=([k,lab],wi)=>{const pl=r.plans&&r.plans[k]||[];
     return `<div class="pweek" data-w="${k}"${wi?" hidden":""}>${DN.map((n,i)=>{const d=pl[i]||{},dd=addD(k,i);
-      return `<div class="pday"><b>${n}<small>${+dd.slice(8)}/${+dd.slice(5,7)}</small></b><select name="t${i}" aria-label="Menu ${n}">${d.t?opts.replace(`value="${d.t}"`,`value="${d.t}" selected`):opts}</select><input class="pk" name="k${i}" type="number" min="0" max="100" step="0.5" inputmode="decimal" placeholder="km" value="${d.km||""}" aria-label="Target km ${n}"><input class="pp" name="p${i}" inputmode="numeric" placeholder="pace 6:00" maxlength="5" value="${esc(d.pace||"")}" aria-label="Target pace ${n}"><input class="pn" name="n${i}" maxlength="120" placeholder="catatan, mis. 6x800m jeda 90 dtk" value="${esc(d.note||"")}" aria-label="Catatan ${n}"></div>`}).join("")}
+      return `<div class="pday"><b>${n}<small>${+dd.slice(8)}/${+dd.slice(5,7)}</small></b><select name="t${i}" aria-label="Menu ${n}">${d.t?opts.replace(`value="${d.t}"`,`value="${d.t}" selected`):opts}</select><input class="pk" name="k${i}" type="text" inputmode="decimal" autocomplete="off" placeholder="km" maxlength="6" value="${d.km||""}" aria-label="Target km ${n}"><input class="pp" name="p${i}" type="text" inputmode="numeric" autocomplete="off" placeholder="pace 530" maxlength="5" value="${esc(d.pace||"")}" aria-label="Target pace ${n}"><input class="pn" name="n${i}" maxlength="120" placeholder="catatan, mis. 6x800m jeda 90 dtk" value="${esc(d.note||"")}" aria-label="Catatan ${n}"><input class="pev" name="v${i}" maxlength="60" list="evlist" placeholder="Nama Race Event" value="${esc(d.ev||"")}" aria-label="Nama event ${n}"${d.t==="raceevent"?"":" hidden"}></div>`}).join("")}
       <div class="psum"><h4>Ringkasan catatan harian</h4><ul></ul></div>
       <div class="pfoot"><span class="tot">Total mileage: <b>0,0</b> km · <span class="cn2">0</span> sesi</span>${wi?'<button class="sg" type="button" data-act="copy">Salin dari minggu ini</button>':""}<button class="btn" type="button" data-act="save"><span>Simpan menu ${lab.toLowerCase()}</span></button></div></div>`};
   const sm=planSum(r.plans&&r.plans[wk]),base=r.avg4>0?r.avg4:r.lastKm>0?r.lastKm:r.bestKm>0?r.bestKm:0;
@@ -691,19 +810,20 @@ function planEditor(r){
 function bindPlan(d){
   const id=d.dataset.id,DAYS=["Senin","Selasa","Rabu","Kamis","Jumat","Sabtu","Minggu"];
   const upd=(w)=>{let t=0,n=0,li="";
-    w.querySelectorAll(".pday").forEach((row,i)=>{const k=+row.querySelector(".pk").value||0,ty=row.querySelector("select").value,nt=row.querySelector(".pn").value.trim(),pc=row.querySelector(".pp").value.trim();
+    w.querySelectorAll(".pday").forEach((row,i)=>{const k=kv(row.querySelector(".pk").value),ty=row.querySelector("select").value,nt=row.querySelector(".pn").value.trim(),pc=normP(row.querySelector(".pp").value),evn=row.querySelector(".pev");evn.hidden=ty!=="raceevent";
       t+=k;if(ty&&ty!=="rest"&&k>0)n++;
-      if(ty)li+=`<li><b>${DAYS[i]}</b><span class="tp ${TYPES[ty][1]}">${TYPES[ty][0]}</span><span class="sk">${k?km(k)+" km":"–"}${pc?" · "+esc(pc)+"/km":""}</span><em class="${nt?"":"no"}">${nt?esc(nt):"tanpa catatan"}</em></li>`});
+      if(ty)li+=`<li><b>${DAYS[i]}</b><span class="tp ${TYPES[ty][1]}">${TYPES[ty][0]}</span>${ty==="raceevent"&&evn.value.trim()?`<span class="evn2">${esc(evn.value.trim())}</span>`:""}<span class="sk">${k?km(k)+" km":"–"}${pc?" · "+esc(pc)+"/km":""}</span><em class="${nt?"":"no"}">${nt?esc(nt):"tanpa catatan"}</em></li>`});
     w.querySelector(".psum ul").innerHTML=li||'<li class="no">Belum ada menu diisi.</li>';
     w.querySelector(".tot b").textContent=km(t);w.querySelector(".cn2").textContent=n;
     if(w===d.querySelector(".pweek"))d.querySelector(".ps").textContent=t>0||n>0?km(t)+" km · "+n+" sesi":"Belum ada menu";
     return t};
-  d.querySelectorAll(".pweek").forEach(w=>{upd(w);w.addEventListener("input",()=>upd(w))});
+  d.querySelectorAll(".pweek").forEach(w=>{upd(w);w.addEventListener("input",(e)=>{if(e.target.classList.contains("pp")){const f=fixP(e.target.value);if(f!==e.target.value)e.target.value=f}else if(e.target.classList.contains("pk")){const f=e.target.value.replace(/[^\d.,]/g,"");if(f!==e.target.value)e.target.value=f}upd(w)});w.addEventListener("change",()=>upd(w))});
   d.querySelectorAll(".ptabs button").forEach(b=>b.addEventListener("click",()=>{d.querySelectorAll(".ptabs button").forEach(x=>x.setAttribute("aria-pressed",x===b));d.querySelectorAll(".pweek").forEach(w=>w.hidden=w.dataset.w!==b.dataset.w)}));
   d.addEventListener("click",async(e)=>{const a=e.target.closest("[data-act]");if(!a)return;const w=a.closest(".pweek");
-    if(a.dataset.act==="copy"){const src=d.querySelector(".pweek").querySelectorAll(".pday");w.querySelectorAll(".pday").forEach((row,i)=>{["select",".pk",".pp",".pn"].forEach(q=>row.querySelector(q).value=src[i].querySelector(q).value)});upd(w);toast("Menu disalin. Ubah seperlunya lalu simpan.");return}
-    const days=[...w.querySelectorAll(".pday")].map(row=>{const t=row.querySelector("select").value;return t?{t,km:row.querySelector(".pk").value,pace:row.querySelector(".pp").value.trim(),note:row.querySelector(".pn").value}:null});
-    if(days.some(x=>x&&x.pace&&!/^\d{1,2}:[0-5]\d$/.test(x.pace))){toast("Format pace harus m:dd, contoh 5:30");return}
+    if(a.dataset.act==="copy"){const src=d.querySelector(".pweek").querySelectorAll(".pday");w.querySelectorAll(".pday").forEach((row,i)=>{["select",".pk",".pp",".pn",".pev"].forEach(q=>row.querySelector(q).value=src[i].querySelector(q).value)});upd(w);toast("Menu disalin. Ubah seperlunya lalu simpan.");return}
+    const days=[...w.querySelectorAll(".pday")].map(row=>{const t=row.querySelector("select").value;return t?{t,km:kv(row.querySelector(".pk").value),pace:normP(row.querySelector(".pp").value),note:row.querySelector(".pn").value,ev:row.querySelector(".pev").value}:null});
+    if(days.some(x=>x&&x.pace&&!/^\d{1,2}:[0-5]\d$/.test(x.pace))){toast("Pace tidak valid. Ketik 530 untuk 5:30");return}
+    if(days.some(x=>x&&x.km>100)){toast("Km maksimal 100 per hari");return}
     a.disabled=true;
     try{const r=await fetch("/api/plan",{method:"POST",headers:{"Content-Type":"application/json",Authorization:"Bearer "+token},body:JSON.stringify({id,week:w.dataset.w,days})}),j=await r.json();
       if(r.status===401){toast(j.error||"Sesi habis");logout();return}if(!r.ok)throw new Error(j.error||"Gagal menyimpan");
@@ -725,10 +845,34 @@ function coach(){
     return}
   const rows=data?[...data.rows].sort((a,b)=>a.name.localeCompare(b.name)):[];
   el.innerHTML=`<div class="chead"><div><h2 class="disp" style="margin:0;font-size:clamp(34px,5vw,60px)">Menu <em style="color:var(--or);font-style:inherit">harian</em></h2><p>Isi target tiap hari: jenis latihan, km, target pace, dan catatan. Total mileage mingguan dihitung otomatis dari jumlah km semua hari, dan ringkasan catatan per hari muncul di bawah tiap pelari.</p></div><button class="btn ol" id="lo" type="button" style="color:var(--bk)"><span>Keluar admin</span></button></div>
-  <div class="crows">${rows.length?rows.map(planEditor).join(""):'<div class="empty">Belum ada pelari yang tersambung.</div>'}</div>`;
-  $("#lo").addEventListener("click",logout);
+  <div id="cevBox"></div><div class="crows">${rows.length?rows.map(planEditor).join(""):'<div class="empty">Belum ada pelari yang tersambung.</div>'}</div>`;
+  $("#lo").addEventListener("click",logout);evAdmin();
   $$(".plan").forEach(bindPlan);
 }
+
+/* ---------- Coach: race event ---------- */
+let editEv=null;
+const rangeTxt=(x)=>{const a=new Date(x.s+"T00:00:00Z"),b=new Date(x.e+"T00:00:00Z");return x.s===x.e?`${a.getUTCDate()} ${MON[a.getUTCMonth()]} ${a.getUTCFullYear()}`:a.getUTCMonth()===b.getUTCMonth()?`${a.getUTCDate()}–${b.getUTCDate()} ${MON[b.getUTCMonth()]} ${b.getUTCFullYear()}`:`${a.getUTCDate()} ${MON[a.getUTCMonth()]} – ${b.getUTCDate()} ${MON[b.getUTCMonth()]} ${b.getUTCFullYear()}`};
+function evAdmin(){const box=$("#cevBox");if(!box)return;
+  const L=[...(data&&data.events||[])].sort((a,b)=>a.s.localeCompare(b.s)),ed=L.find(x=>x.id===editEv)||{};
+  box.innerHTML=`<section class="cev"><h3 class="disp">Race <em>event</em></h3><p>Event di sini otomatis muncul di header Weekly Tracker (Event Terdekat) dan di Kalender. Pelari bisa daftar dan pilih kategori 5K / 10K / HM / FM dari kartu event.</p>
+    <datalist id="evlist">${L.map(x=>`<option value="${esc(x.n)}">`).join("")}</datalist>
+    <div>${L.length?L.map(x=>`<div class="cevr" data-id="${x.id}"><b>${esc(x.n)}</b><span>${rangeTxt(x)}</span><em class="evt ${x.type}">${EVT[x.type]||"Jenis belum diatur"}</em><span>${x.reg.length} terdaftar</span><span class="sp"><button type="button" data-ea="edit">Ubah</button><button type="button" data-ea="del">Hapus</button></span></div>`).join(""):'<p class="hint">Belum ada race event.</p>'}</div>
+    <form class="cevf" id="cevf" novalidate><label class="lb1">Nama Race Event<input name="n" maxlength="60" placeholder="mis. Jakarta Marathon" value="${esc(ed.n||"")}"></label><label>Tanggal<input name="s" type="date" value="${ed.s||""}"></label><label>Sampai (opsional)<input name="e" type="date" value="${ed.e&&ed.e!==ed.s?ed.e:""}"></label><label class="lb4">Jenis Race<select name="type"><option value="">Pilih…</option>${Object.entries(EVT).map(([k,v])=>`<option value="${k}"${ed.type===k?" selected":""}>${v}</option>`).join("")}</select></label><button class="btn" type="submit"><span>${ed.id?"Simpan perubahan":"Tambah race event"}</span></button></form></section>`;
+  if(!box._b){box._b=1;
+    box.addEventListener("click",async(e)=>{const b=e.target.closest("[data-ea]");if(!b)return;const id=b.closest(".cevr").dataset.id;
+      if(b.dataset.ea==="edit"){editEv=id;evAdmin();$("#cevf").scrollIntoView({behavior:"smooth",block:"center"});return}
+      if(!confirm("Hapus race event ini beserta pendaftarnya?"))return;
+      try{const r=await fetch("/api/event",{method:"POST",headers:{"Content-Type":"application/json",Authorization:"Bearer "+token},body:JSON.stringify({act:"delete",id})}),j=await r.json();
+        if(r.status===401){toast(j.error);logout();return}if(!r.ok)throw new Error(j.error||"Gagal menghapus");
+        data.events=data.events.filter(x=>x.id!==id);if(editEv===id)editEv=null;evAdmin();events();toast("Race event dihapus")}catch(x){toast(x.message)}});
+    box.addEventListener("submit",async(e)=>{e.preventDefault();const f=e.target,v=(n)=>f.elements[n].value.trim();
+      if(!v("n")||!v("s")||!v("type")){toast("Lengkapi nama, tanggal, dan jenis race");return}
+      const btn=f.querySelector("button");btn.disabled=true;
+      try{const r=await fetch("/api/event",{method:"POST",headers:{"Content-Type":"application/json",Authorization:"Bearer "+token},body:JSON.stringify({act:"save",id:editEv||undefined,n:v("n"),s:v("s"),e:v("e"),type:v("type")})}),j=await r.json();
+        if(r.status===401){toast(j.error);logout();return}if(!r.ok)throw new Error(j.error||"Gagal menyimpan");
+        const old=data.events.find(x=>x.id===j.event.id);if(old)Object.assign(old,j.event);else data.events.push({...j.event,reg:[]});
+        editEv=null;evAdmin();events();toast("Race event tersimpan. Sudah tampil di Weekly dan Kalender.")}catch(x){toast(x.message)}btn.disabled=false})}}
 
 /* ---------- Klasemen ---------- */
 const COLS=[["no","No"],["name","Pelari"],["km","Total km",(r)=>km(r.km)],["runs","Total lari",(r)=>r.runs],["weekKm","Km mgg ini",(r)=>km(r.weekKm)],["weekRuns","Lari mgg ini",(r)=>r.weekRuns],["bestPace","Pace tercepat",(r)=>pace(r.bestPace)+" /km"],["pace","Pace rata²",(r)=>pace(r.pace)+" /km"],["time","Waktu gerak",(r)=>dur(r.time)],["longest","Terpanjang",(r)=>km(r.longest)+" km"]];
@@ -745,7 +889,7 @@ $("#thead").addEventListener("click",(e)=>{const b=e.target.closest("button");if
   sort=sort.k===k?{k,d:-sort.d}:{k,d:(k==="name"||k==="bestPace"||k==="pace")?1:-1};table()});
 
 /* ---------- Obrol mengambang (nama otomatis dari Strava) ---------- */
-let me=null,msgsCache=[];
+let me=null,meId=null,msgsCache=[];
 const seenGet=()=>{try{return +localStorage.getItem("p3-seen")||0}catch{return 0}};
 const seenSet=(t)=>{try{localStorage.setItem("p3-seen",String(t))}catch{}};
 const panelOpen=()=>!$("#chatPanel").hidden;
@@ -760,16 +904,16 @@ function chatDraw(){
 }
 async function chat(post){
   try{const r=await fetch("/api/chat",post?{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(post)}:{});
-    if(r.status===401){me=null;chatForm();toast("Sambungkan Strava dulu untuk ikut ngobrol");return}
+    if(r.status===401){me=null;meId=null;chatForm();toast("Sambungkan Strava dulu untuk ikut ngobrol");return}
     if(!r.ok)return;msgsCache=await r.json();chatDraw()}catch{}}
-async function loadMe(){try{const r=await fetch("/api/me");me=(await r.json()).name||null}catch{me=null}chatForm();chatDraw()}
+async function loadMe(){try{const r=await fetch("/api/me");const j=await r.json();me=j.name||null;meId=j.id||null}catch{me=null;meId=null}chatForm();chatDraw();if(cur==="home")home();else if(cur==="individu")dash();if(!$("#evm").hidden)evModal();events()}
 function chatToggle(o){const pn=$("#chatPanel"),f=$("#chatFab");o=o===undefined?pn.hidden:o;
   if(o){pn.hidden=false;void pn.offsetWidth;pn.classList.add("on")}else{pn.classList.remove("on");setTimeout(()=>{if(!pn.classList.contains("on"))pn.hidden=true},300)}
   f.setAttribute("aria-expanded",o);
   if(o){seenSet(msgsCache.length?msgsCache[msgsCache.length-1].t:Date.now());chat().then(()=>{const b=$("#cmsgs");b.scrollTop=b.scrollHeight;if(me)$("#cinput").focus()})}chatDraw()}
 $("#chatFab").addEventListener("click",()=>chatToggle());
 $("#cclose").addEventListener("click",()=>chatToggle(false));
-addEventListener("keydown",(e)=>{if(e.key==="Escape"&&panelOpen())chatToggle(false)});
+addEventListener("keydown",(e)=>{if(e.key==="Escape"){if(!$("#evm").hidden)evClose();else if(panelOpen())chatToggle(false)}});
 $("#cform").addEventListener("submit",(e)=>{e.preventDefault();const t=$("#cinput").value.trim();if(!t)return;$("#cinput").value="";chat({text:t})});
 setInterval(()=>{if(!document.hidden)chat()},8000);
 
@@ -798,7 +942,7 @@ addEventListener("hashchange",()=>view());
 async function load(force){const bs=$$(".rf");bs.forEach(b=>b.disabled=true);
   try{const r=await fetch("/api/leaderboard"+(force?"?refresh=1":""));if(!r.ok)throw 0;data=await r.json();
     const t=data.lastSync?new Date(data.lastSync).toLocaleString("id-ID",{dateStyle:"medium",timeStyle:"short"}):"belum pernah";
-    $("#sub").textContent="Diperbarui "+t;
+    $("#sub").textContent="Diperbarui "+t;events();if(!$("#evm").hidden)evModal();
     if(cur==="home")home();else if(cur==="individu")dash();else if(cur==="kalender")kal();else if(cur==="klasemen")table();else if(cur==="coach"&&token&&!document.activeElement.closest?.(".cwrap"))coach();
   }catch{$("#sub").textContent="Gagal memuat data. Muat ulang halaman."}
   bs.forEach(b=>b.disabled=false)}
@@ -809,27 +953,54 @@ if(st&&MSG[st]){const m=$("#msg");m.textContent=MSG[st];m.style.display="block";
 
 /* ---------- Hero: streaks, ticker, foto, parallax ---------- */
 /* ---------- Event terdekat ---------- */
-// Tambah event baru di sini (s = mulai, e = selesai, format YYYY-MM-DD). Otomatis diurutkan dan event lewat disembunyikan.
-const EVENTS=[
-  {n:"BFI Run",s:"2027-05-30",e:"2027-05-30"},
-  {n:"Jakim",s:"2027-06-12",e:"2027-06-13"}
-];
+// Daftar event datang dari server (coach menambahkannya di menu Coach > Race Event).
+let evMore=false,evOpen=null,evCat=null;
+const CATS=[["5K","5 km"],["10K","10 km"],["HM","Half Marathon"],["FM","Full Marathon"]];
 const EV_MAX=2; // jumlah event yang langsung tampil; sisanya di tombol "Lihat event lain"
+const evList=()=>{const w=new Date(Date.now()+7*36e5),t0=Date.UTC(w.getUTCFullYear(),w.getUTCMonth(),w.getUTCDate()),P=(x)=>{const [y,m,d]=x.split("-").map(Number);return Date.UTC(y,m-1,d)};
+  return {t0,list:(data&&data.events||[]).map(x=>({...x,a:P(x.s),b:P(x.e||x.s)})).filter(x=>x.b>=t0).sort((x,y)=>x.a-y.a)}};
 function events(){
-  const w=new Date(Date.now()+7*36e5),t0=Date.UTC(w.getUTCFullYear(),w.getUTCMonth(),w.getUTCDate()),P=(x)=>{const [y,m,d]=x.split("-").map(Number);return Date.UTC(y,m-1,d)};
-  const list=EVENTS.map(x=>({...x,a:P(x.s),b:P(x.e||x.s)})).filter(x=>x.b>=t0).sort((x,y)=>x.a-y.a);
+  const {t0,list}=evList();
   const box=$("#evs");if(!list.length){box.innerHTML="";return}
   const card=(x,i)=>{const a=new Date(x.a),b=new Date(x.b),same=x.a===x.b,sm=a.getUTCMonth()===b.getUTCMonth()&&a.getUTCFullYear()===b.getUTCFullYear();
     const big=same?a.getUTCDate():sm?a.getUTCDate()+"–"+b.getUTCDate():a.getUTCDate()+" "+MON[a.getUTCMonth()]+"–"+b.getUTCDate(),
           sub=sm||same?MON[a.getUTCMonth()]+" "+a.getUTCFullYear():MON[b.getUTCMonth()]+" "+b.getUTCFullYear(),n=Math.round((x.a-t0)/864e5),
-          cd=x.a<=t0?"Sedang berlangsung":n===0?"Hari ini!":"H-"+n+" · hitung mundur";
-    return `<div class="ev" style="--e:${i}"><div class="evd"><b>${big}</b><span>${sub}</span></div><div class="evn"><strong>${esc(x.n)}</strong><small>${cd}</small></div></div>`};
+          cd=x.a<=t0?"Sedang berlangsung":n===0?"Hari ini!":"H-"+n+" · hitung mundur",mine=x.reg.some(g=>g.id===meId);
+    return `<div class="ev" role="button" tabindex="0" data-ev="${esc(x.id)}" style="--e:${i}" aria-label="${esc(x.n)}, buka detail dan pendaftaran"><div class="evd"><b>${big}</b><span>${sub}</span></div><div class="evn"><strong>${esc(x.n)}${x.type&&EVT[x.type]?`<em class="evt ${x.type}">${EVT[x.type]}</em>`:""}</strong><small>${cd}${x.reg.length?" · "+x.reg.length+" daftar":""}</small></div><span class="evgo">${mine?"Terdaftar ✓":"Daftar ›"}</span></div>`};
   const top=list.slice(0,EV_MAX),more=list.slice(EV_MAX);
-  box.innerHTML=`<div class="evh"><i></i>Event terdekat</div>`+top.map(card).join("")+(more.length?`<div class="evmore" id="evmore"><div>${more.map((x,i)=>card(x,i)).join("")}</div></div><button class="evbtn" type="button" id="evbtn" aria-expanded="false" aria-controls="evmore"><span>Lihat event lain (${more.length})</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>`:"");
-  if(more.length){const m=$("#evmore"),b=$("#evbtn");m.inert=true;
-    b.addEventListener("click",()=>{const o=!m.classList.contains("open");m.classList.toggle("open",o);m.inert=!o;b.setAttribute("aria-expanded",o);b.firstChild.textContent=o?"Tutup":"Lihat event lain ("+more.length+")"})}
+  box.innerHTML=`<div class="evh"><i></i>Event terdekat</div>`+top.map(card).join("")+(more.length?`<div class="evmore${evMore?" open":""}" id="evmore"><div>${more.map((x,i)=>card(x,i)).join("")}</div></div><button class="evbtn" type="button" id="evbtn" aria-expanded="${evMore}" aria-controls="evmore"><span>${evMore?"Tutup":"Lihat event lain ("+more.length+")"}</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>`:"");
+  if(more.length){const m=$("#evmore"),b=$("#evbtn");m.inert=!evMore;
+    b.addEventListener("click",()=>{const o=!m.classList.contains("open");evMore=o;m.classList.toggle("open",o);m.inert=!o;b.setAttribute("aria-expanded",o);b.firstChild.textContent=o?"Tutup":"Lihat event lain ("+more.length+")"})}
 }
-events();
+$("#evs").addEventListener("click",(e)=>{const c=e.target.closest(".ev[data-ev]");if(c)evShow(c.dataset.ev)});
+$("#evs").addEventListener("keydown",(e)=>{if((e.key==="Enter"||e.key===" ")&&e.target.matches(".ev[data-ev]")){e.preventDefault();evShow(e.target.dataset.ev)}});
+function evShow(id){const x=(data.events||[]).find(q=>q.id===id);if(!x)return;evOpen=id;const mine=x.reg.find(g=>g.id===meId);evCat=mine?mine.cat:null;
+  const m=$("#evm");m.hidden=false;evModal();void m.offsetWidth;m.classList.add("on");setTimeout(()=>m.querySelector(".evx")&&m.querySelector(".evx").focus(),50)}
+function evClose(){const m=$("#evm");m.classList.remove("on");evOpen=null;setTimeout(()=>{if(!m.classList.contains("on"))m.hidden=true},RM?0:320)}
+function evModal(){const x=(data.events||[]).find(q=>q.id===evOpen),m=$("#evm");if(!x){m.hidden=true;return}
+  const mine=x.reg.find(g=>g.id===meId),{t0}=evList(),a=Date.parse(x.s+"T00:00:00Z"),n=Math.round((a-t0)/864e5),
+        cd=a<=t0?"Sedang berlangsung":n===0?"Hari ini!":"H-"+n;
+  // peserta dari menu coach (bertipe Race Event dengan nama sama) yang belum daftar
+  const fromPlan=[];data.rows.forEach(r=>{if(x.reg.some(g=>g.id===r.id))return;Object.entries(r.plans||{}).forEach(([wk,p])=>(p||[]).forEach((d,i)=>{if(!d||d.t!=="raceevent")return;const dk=addD(wk,i);if(dk>=x.s&&dk<=x.e&&(d.ev||"").trim().toLowerCase()===x.n.toLowerCase()&&!fromPlan.includes(r.name))fromPlan.push(r.name)}))});
+  const act=!me?`<a class="egb" href="/api/login"><span>Sambungkan Strava untuk daftar</span></a>`
+    :`<button class="egb" type="button" id="evgo" ${evCat&&(!mine||mine.cat!==evCat)?"":"disabled"}><span>${mine?(mine.cat===evCat?"Terdaftar "+mine.cat+" ✓":"Ubah ke "+(evCat||"…")):evCat?"Daftar "+evCat:"Pilih kategori dulu"}</span></button>${mine?'<button class="egb gh" type="button" id="evno"><span>Batalkan</span></button>':""}`;
+  m.querySelector(".evp").innerHTML=`<button class="evx" type="button" id="evxb" aria-label="Tutup">×</button><h3 id="evt">${esc(x.n)}</h3>
+    <div class="em"><span>${rangeTxt(x)}</span>${x.type&&EVT[x.type]?`<em class="evt ${x.type}" style="margin:0">${EVT[x.type]}</em>`:""}<b>${cd}</b></div>
+    <h4>${me?"Daftar sebagai "+esc(me):"Pilih kategori"}</h4>
+    <div class="cats" role="group" aria-label="Kategori">${CATS.map(([c,l])=>`<button type="button" class="cat" data-c="${c}" aria-pressed="${evCat===c}"><b>${c}</b><span>${l}</span></button>`).join("")}</div>
+    <div class="eact">${act}</div>
+    <h4>Pelari terdaftar · ${x.reg.length}</h4>
+    <div class="ebk">${CATS.map(([c])=>{const L=x.reg.filter(g=>g.cat===c).sort((p,q)=>p.name.localeCompare(q.name));return `<div class="ec${L.length?" has":""}"><b>${c}</b><span>${L.length} pelari</span><p class="${L.length?"":"no"}">${L.length?L.map(g=>esc(g.name)).join(", "):"Belum ada"}</p></div>`}).join("")}</div>
+    ${fromPlan.length?`<h4>Ada di menu coach</h4><p class="hint" style="color:#ffffffbb;margin:0">${fromPlan.map(esc).join(", ")} <em style="font-style:normal;color:#ffffff77">(belum pilih kategori)</em></p>`:""}`}
+$("#evm").addEventListener("click",async(e)=>{const t=e.target;
+  if(t===$("#evm")||t.closest("#evxb")){evClose();return}
+  const c=t.closest(".cat");if(c){evCat=evCat===c.dataset.c?null:c.dataset.c;evModal();return}
+  if(t.closest("#evgo")&&evCat)evReg(evCat);else if(t.closest("#evno"))evReg(null)});
+async function evReg(cat){const x=(data.events||[]).find(q=>q.id===evOpen);if(!x)return;
+  try{const r=await fetch("/api/event-reg",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({id:x.id,cat})}),j=await r.json();
+    if(r.status===401){me=null;meId=null;chatForm();evModal();toast(j.error);return}if(!r.ok)throw new Error(j.error||"Gagal mendaftar");
+    x.reg=x.reg.filter(g=>g.id!==meId);if(j.cat)x.reg.push({id:meId,name:me,cat:j.cat});if(!j.cat)evCat=null;
+    toast(j.cat?"Terdaftar di "+j.cat+". Semangat!":"Pendaftaran dibatalkan");evModal();events();if(cur==="kalender")kal()}catch(x2){toast(x2.message)}}
 $("#tickIn").innerHTML=Array(12).fill("<span>Train</span><span>Track</span><span>Transform</span>").join("");
 $("#streaks").innerHTML=Array.from({length:9},(_,i)=>{const t=(3.2+((i*37)%25)/10).toFixed(1),dl=((i*53)%40/10).toFixed(1),top=8+((i*61)%84),w=18+((i*29)%30),o=(.25+((i*17)%5)/10).toFixed(2);
   return `<i style="top:${top}%;width:${w}vw;--t:${t}s;--dl:${dl}s;--o:${o}"></i>`}).join("");

@@ -1,5 +1,5 @@
 import { getStore } from "@netlify/blobs";
-import { isAdmin, getPlans, savePlans, RUN_TYPES } from "../lib/admin.mjs";
+import { isAdmin, getPlans, savePlans, RUN_TYPES, normPace, normKm } from "../lib/admin.mjs";
 
 // POST /api/plan (admin) body: { id, week: "YYYY-MM-DD" (hari Senin), days: [7 x {t,km,pace,note} | null] }
 export default async (req) => {
@@ -17,21 +17,21 @@ export default async (req) => {
 
   const days = b.days.map((d) => {
     if (!d || !RUN_TYPES.includes(d.t)) return null;
-    const km = Math.round(Number(d.km) * 10) / 10;
-    const pace = String(d.pace || "").trim();
+    const km = normKm(d.km);
     return {
       t: d.t,
       km: km > 0 && km <= 100 ? km : 0,
-      pace: /^\d{1,2}:[0-5]\d$/.test(pace) ? pace : "",
+      pace: normPace(d.pace),
       note: String(d.note || "").trim().slice(0, 120),
+      ...(d.t === "raceevent" ? { ev: String(d.ev || "").trim().slice(0, 60) } : {}),
     };
   });
 
   const all = await getPlans();
   const mine = (all[id] ||= {});
   if (days.every((d) => !d)) delete mine[week]; else mine[week] = days;
-  // simpan paling banyak 10 minggu terbaru per pelari
-  for (const k of Object.keys(mine).sort().slice(0, -10)) delete mine[k];
+  // simpan paling banyak 30 minggu terbaru per pelari
+  for (const k of Object.keys(mine).sort().slice(0, -30)) delete mine[k];
   await savePlans(all);
   return Response.json({ ok: true, days: mine[week] || null }, { headers: { "Cache-Control": "no-store" } });
 };
