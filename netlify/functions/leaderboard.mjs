@@ -38,10 +38,11 @@ export default async (req) => {
     let dist = 0, time = 0, best = null;
     for (const r of runs) {
       dist += r.distance; time += r.time;
-      const w = (weeks[mondayKey(r.date)] ||= { n: 0, m: 0 });
-      w.n++; w.m += r.distance;
-      const dk = r.date.slice(0, 10), dd = (days[dk] ||= [0, 0]);
-      dd[0] += r.distance / 1000; dd[1]++;
+      const w = (weeks[mondayKey(r.date)] ||= { n: 0, m: 0, t: 0, l: [] });
+      w.n++; w.m += r.distance; w.t += r.time;
+      w.l.push([r.date.slice(0, 10), Math.round(r.distance / 10) / 100, r.distance >= 100 ? Math.round(r.time / (r.distance / 1000)) : 0]);
+      const dk = r.date.slice(0, 10), dd = (days[dk] ||= [0, 0, 0]);
+      dd[0] += r.distance / 1000; dd[1]++; dd[2] += r.time;
       if (r.distance >= 1000) {
         const p = r.time / (r.distance / 1000);
         if (best === null || p < best) best = p;
@@ -71,10 +72,10 @@ export default async (req) => {
       bestRuns: Math.max(0, ...W.map((w) => w.n)),
       bestKm: Math.max(0, ...W.map((w) => w.m)) / 1000,
       avg4: avg4 === null ? null : r1(avg4),
-      weeks: wkKeys.map((k) => ({ k, km: r1((weeks[k]?.m || 0) / 1000), n: weeks[k]?.n || 0 })),
+      weeks: wkKeys.map((k) => { const w = weeks[k]; return { k, km: r1((w?.m || 0) / 1000), n: w?.n || 0, p: w && w.m >= 100 ? Math.round(w.t / (w.m / 1000)) : 0, runs: (w?.l || []).sort((a, b) => a[0].localeCompare(b[0])) }; }),
       target: tg ? { km: tg.km, runs: tg.runs || null, note: tg.note || "" } : null,
       plans: plans[String(a.id)] || {},
-      days: Object.fromEntries(Object.entries(days).map(([k, v]) => [k, [Math.round(v[0] * 100) / 100, v[1]]])),
+      days: Object.fromEntries(Object.entries(days).map(([k, v]) => [k, [Math.round(v[0] * 100) / 100, v[1], v[0] > 0.1 ? Math.round(v[2] / v[0]) : 0]])),
       error: !!a.error,
     };
   });
