@@ -447,7 +447,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 .ev:hover{background:#ffffff1a}.ev:focus-visible{outline:2px solid var(--or);outline-offset:2px}
 .evn{min-width:0;flex:1}
 .evt{display:inline-block;font-style:normal;font-size:9px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;padding:2px 6px;border:1.5px solid var(--or);color:var(--or);margin-left:6px;vertical-align:middle}
-.evt.major{background:var(--or);color:var(--bk)}
+.evt.major{border-color:#ffffff66;color:#fff}.evt.cert{background:#FF5A1F33}.evt.label{background:var(--or);color:var(--bk)}
 .evgo{flex:none;font-size:10px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#ffffff99}
 .evm{position:fixed;inset:0;z-index:90;display:flex;align-items:center;justify-content:center;padding:18px;background:#0b0b0cb8;opacity:0;transition:opacity .3s}
 .evm.on{opacity:1}.evm[hidden]{display:none}
@@ -484,7 +484,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 .cev h3{margin:0 0 6px;font-size:clamp(24px,3vw,32px)}.cev h3 em{color:var(--or);font-style:inherit}
 .cev>p{margin:0 0 12px;color:var(--mut);font-size:13px}
 .cevr{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;padding:9px 0;border-top:1px solid var(--ln);font-size:13.5px}
-.cevr b{font-weight:800}.cevr>span{color:var(--mut);font-weight:600}.cevr .evt{margin:0;border-color:var(--or);color:#B33A0B}.cevr .evt.major{color:var(--bk)}
+.cevr b{font-weight:800}.cevr>span{color:var(--mut);font-weight:600}.cevr .evt{margin:0;border-color:var(--or);color:#B33A0B}.cevr .evt.major{color:var(--bk);border-color:var(--bk)}.cevr .evt.cert{background:#FF5A1F22}.cevr .evt.label{background:var(--or);color:var(--bk)}
 .cevr .sp{margin-left:auto;display:flex;gap:8px}.cevr button{background:none;border:0;font-weight:800;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--bk);padding:6px 4px;text-decoration:underline;text-decoration-color:var(--or);text-decoration-thickness:2px}
 .cevf{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr) minmax(0,1fr) minmax(0,1fr) auto;gap:8px;align-items:end;margin-top:12px;padding-top:14px;border-top:2px solid var(--bk)}
 .cevf label{display:block;font-size:10px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--mut)}
@@ -540,6 +540,20 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 .dblk .rin{overflow:hidden;min-height:0}
 .dblk.open .rin{padding-top:6px}
 @media (max-width:760px){.bkb{padding:9px 12px;font-size:11px}.dblk .mini i{max-width:none}.mrow{gap:10px}.bkb .t1,.bkb .t2{font-size:10.5px}}
+
+/* pace */
+.da .ap{display:block;font-size:10.5px;font-weight:700;color:var(--mut);margin-top:1px}.da .ap b{font:900 13px var(--d);font-style:italic}
+.da .ap.fast b{color:var(--ok)}.da .ap.slow b{color:var(--or)}
+.prow{display:block;margin-top:6px;font-size:13px;font-weight:600;color:var(--mut)}.prow b{color:var(--bk)}.prow .dl{font-weight:800}.prow .dl.fast{color:var(--ok)}.prow .dl.slow{color:#C2290A}
+button.wc{background:none;border:0;padding:0;color:inherit;font:inherit;cursor:pointer}
+button.wc:hover i{filter:brightness(1.3)}button.wc.sel i{box-shadow:0 0 0 2px #fff}button.wc.sel span{color:#fff}
+.wcn{display:block;font-size:10.5px;color:#ffffff77;font-weight:700;margin:-4px 0 0}
+.wdet{margin-top:14px}
+.wd{animation:cin .45s var(--ez)}
+.wd h5{margin:0 0 8px;font:900 15px/1.2 var(--d);font-style:italic;text-transform:uppercase}.wd h5 small{display:block;font:700 11px var(--f);font-style:normal;letter-spacing:.08em;color:#ffffff99;margin-top:3px;text-transform:none}
+.rr{display:grid;grid-template-columns:62px 52px minmax(0,1fr) 54px;align-items:center;gap:8px;padding:5px 0;border-top:1px solid #ffffff14;font-size:12px;font-weight:700}
+.rr span:first-child{color:#ffffffaa}.rr i{display:block;height:5px;background:#ffffff1f}.rr i u{display:block;height:100%;background:var(--or);width:var(--w);animation:grow .8s var(--ez) both}.rr b{font:900 13px var(--d);font-style:italic;text-align:right}
+@keyframes grow{from{width:0}}
 </style>
 </head>
 <body>
@@ -728,9 +742,14 @@ function dayGrid(r){
     if(p&&p.t==="rest"){st=act>0?"Bonus lari":"Istirahat";sc=act>0?"ok":""}
     else if(p&&pk>0){if(act>=pk*.9){st="Selesai";sc="ok"}else if(k>today){st="Akan datang"}else if(k===today){st="Hari ini";sc="td"}else{st=act>0?"Kurang":"Terlewat";sc="miss"}}
     else if(act>0){st="Lari";sc="ok"}else st=k>today?"":"–";
-    const w=pk?Math.min(100,act/pk*100):act>0?100:0;
-    return `<div class="dcell${k===today?" today":""}"><div class="dh"><b>${n}</b><span>${+k.slice(8)}/${+k.slice(5,7)}</span></div><span class="tp ${cl}">${lab}</span>${p&&(pk||p.pace)?`<div class="dp">${pk?km(pk)+" km":""}${p.pace?` · ${p.pace}/km`:""}</div>`:""}${p&&p.ev?`<div class="dev">★ ${esc(p.ev)}</div>`:""}${p&&p.note?`<div class="dn">${esc(p.note)}</div>`:""}<div class="da ${sc}"><b>${km(act)}</b> km<em>${st}</em></div><i class="dbar"><u style="--w:${w.toFixed(0)}%"></u></i></div>`}).join("");
+    const w=pk?Math.min(100,act/pk*100):act>0?100:0,ap=r.days&&r.days[k]?r.days[k][2]:0,ps=p&&p.pace?secP(p.pace):0,
+      pc=!ap?"":!ps?"":ap<=ps+3?"fast":ap>ps*1.05?"slow":"";
+    return `<div class="dcell${k===today?" today":""}"><div class="dh"><b>${n}</b><span>${+k.slice(8)}/${+k.slice(5,7)}</span></div><span class="tp ${cl}">${lab}</span>${p&&(pk||p.pace)?`<div class="dp">${pk?km(pk)+" km":""}${p.pace?` · ${p.pace}/km`:""}</div>`:""}${p&&p.ev?`<div class="dev">★ ${esc(p.ev)}</div>`:""}${p&&p.note?`<div class="dn">${esc(p.note)}</div>`:""}<div class="da ${sc}"><b>${km(act)}</b> km${act>0&&ap?`<span class="ap ${pc}">Pace <b>${pace(ap)}</b>/km</span>`:""}<em>${st}</em></div><i class="dbar"><u style="--w:${w.toFixed(0)}%"></u></i></div>`}).join("");
   return `<div class="brkgrid">${cells}</div>`}
+const secP=(t)=>{const m=/^(\d{1,2}):(\d\d)$/.exec(t||"");return m?+m[1]*60+ +m[2]:0};
+function planPace(p){let a=0,b=0;(p||[]).forEach(d=>{const s=d&&d.t!=="rest"&&d.km>0?secP(d.pace):0;if(s){a+=s*d.km;b+=d.km}});return b?a/b:0}
+function paceRow(r){const w=(r.weeks||[]).find(x=>x.k===data.weekStart);if(!w||!w.p)return "";const tp=planPace(r.plans&&r.plans[data.weekStart]),d=tp?w.p-tp:0;
+  return `<div class="prow">Rata-rata pace minggu ini <b>${pace(w.p)}</b> /km${tp?` · target menu <b>${pace(tp)}</b> /km · <span class="dl ${d<=3?"fast":d>tp*.05?"slow":""}">${Math.abs(d)<=3?"sesuai target":d<0?Math.abs(Math.round(d))+" dtk/km lebih cepat":Math.round(d)+" dtk/km lebih lambat"}</span>`:""} <span style="color:var(--mut)">· ${w.n}x lari</span></div>`}
 function planSum(p){return p?{km:p.reduce((a,d)=>a+(d?d.km:0),0),n:p.filter(d=>d&&d.t!=="rest"&&d.km>0).length}:{km:0,n:0}}
 function targetFrom(p){const t=planSum(p);return t.km>0?{km:Math.round(t.km*10)/10,runs:t.n,note:""}:null}
 function todayMenu(r){const p=r.plans&&r.plans[data.weekStart],d=p&&p[(new Date(Date.now()+7*36e5).getUTCDay()+6)%7];if(!d)return "";const lab=(TYPES[d.t]||["–"])[0];return `Hari ini: <b>${lab}${d.ev?" · "+esc(d.ev):""}${d.km?" "+km(d.km)+" km":""}${d.pace?" @"+d.pace:""}</b>`}
@@ -740,7 +759,7 @@ function mileBar(r,s){
   const tg=r.target,scale=Math.max(tg?tg.km:0,r.weekKm,tg?0:r.bestKm,1);
   const w=(r.weekKm/scale*100).toFixed(1),m=tg?(tg.km/scale*100).toFixed(1):0,ex=tg?(Math.min(s.exp,scale)/scale*100).toFixed(1):0;
   const runs=tg&&tg.runs?` · <b>${r.weekRuns}/${tg.runs}</b> sesi`:` · ${r.weekRuns} sesi`;
-  return `<div class="lane mile"><span class="ml">Total mileage${tg?` · ${Math.round(s.pct*100)}%`:""}</span><div class="val">${cu(r.weekKm,1)}<small class="tg">${tg?"/ "+km(tg.km)+" km":"km"}</small></div><div class="trk"><div class="track"><div class="fill ${s.c==="done"?"dn":tg?"":"gh"}" style="--w:${w}%"></div>${tg?`<span class="mk" style="--m:${m}%"></span>`:""}${tg&&s.c!=="done"?`<span class="mk exp" style="--m:${ex}%"></span>`:""}</div></div><div class="note">${tg?`Sisa <b>${km(Math.max(0,tg.km-r.weekKm))} km</b>`:`Minggu lalu <b>${km(r.lastKm)} km</b>`}${runs}</div></div>`}
+  return `<div class="lane mile"><span class="ml">Total mileage${tg?` · ${Math.round(s.pct*100)}%`:""}</span><div class="val">${cu(r.weekKm,1)}<small class="tg">${tg?"/ "+km(tg.km)+" km":"km"}</small></div><div class="trk"><div class="track"><div class="fill ${s.c==="done"?"dn":tg?"":"gh"}" style="--w:${w}%"></div>${tg?`<span class="mk" style="--m:${m}%"></span>`:""}${tg&&s.c!=="done"?`<span class="mk exp" style="--m:${ex}%"></span>`:""}</div></div><div class="note">${tg?`Sisa <b>${km(Math.max(0,tg.km-r.weekKm))} km</b>`:`Minggu lalu <b>${km(r.lastKm)} km</b>`}${runs}${paceRow(r)}</div></div>`}
 function home(){
   $("#wkRange").textContent=weekLabel();
   const body=$("#weekBody");
@@ -764,6 +783,15 @@ function home(){
 }
 
 /* ---------- Individu ---------- */
+const selWk={};
+function wkPanel(r,k){const w=(r.weeks||[]).find(x=>x.k===k);if(!w)return "";const a=new Date(k+"T00:00:00Z"),b=addD(k,6),lb=`${a.getUTCDate()} ${MON[a.getUTCMonth()]} – ${+b.slice(8)} ${MON[+b.slice(5,7)-1]}`;
+  if(!w.runs||!w.runs.length)return `<div class="wd"><h5>${lb}<small>Tidak ada lari minggu ini.</small></h5></div>`;
+  const ps=w.runs.map(x=>x[2]).filter(Boolean),mn=Math.min(...ps),mxp=Math.max(...ps);
+  return `<div class="wd"><h5>${lb}<small>${w.n}x lari · ${km(w.km)} km · rata-rata pace <b style="color:#fff">${pace(w.p)}</b> /km</small></h5>${w.runs.map(x=>{const d=new Date(x[0]+"T00:00:00Z"),wd=x[2]?(40+60*(mxp-x[2])/((mxp-mn)||1)):0;
+    return `<div class="rr"><span>${DN[(d.getUTCDay()+6)%7]} ${d.getUTCDate()}/${d.getUTCMonth()+1}</span><span>${km(x[1])} km</span><i><u style="--w:${wd.toFixed(0)}%"></u></i><b>${x[2]?pace(x[2]):"–"}</b></div>`}).join("")}</div>`}
+document.addEventListener("click",(e)=>{const c=e.target.closest("button.wc");if(!c)return;const id=c.dataset.id,k=c.dataset.w,card=c.closest(".pcard"),r=data.rows.find(x=>String(x.id)===id);if(!r)return;
+  selWk[id]=selWk[id]===k?null:k;card.querySelectorAll("button.wc").forEach(x=>{const o=x.dataset.w===selWk[id];x.classList.toggle("sel",o);x.setAttribute("aria-pressed",o)});
+  card.querySelector(".wdet").innerHTML=selWk[id]?wkPanel(r,k):""});
 const paceTape=(label,p)=>{const v=p?Math.max(0,Math.min(1,(480-p)/300))*100:0;
   return `<div class="trow"><span>${label}</span></div><div class="tape" style="--v:${v.toFixed(1)}%"><span class="pv">${pace(p)} /km</span><i class="pin"></i></div>`};
 function dash(){
@@ -773,7 +801,7 @@ function dash(){
   board.innerHTML=rows.map((r,i)=>{
     const s=status(r),tg=r.target,pct=tg?Math.min(100,r.weekKm/tg.km*100):0,wk=r.weeks||[],mx=Math.max(1,tg?tg.km:0,...wk.map(x=>x.km));
     const chart=wk.length?`<div class="wchart" role="img" aria-label="Kilometer per minggu: ${wk.map(x=>km(x.km)).join(", ")}">${tg?`<div class="wtg" style="--b:${(tg.km/mx*80).toFixed(1)}px"></div>`:""}${wk.map((x,j)=>{const cur=j===wk.length-1,hit=tg&&x.km>=tg.km&&!cur,d=x.k.split("-");
-      return `<div class="wc" style="--j:${j}"><i class="${cur?"cur":hit?"hit":""}" style="--h:${(x.km/mx*80).toFixed(1)}px"></i><span>${+d[2]}/${+d[1]}</span></div>`}).join("")}</div>`:"";
+      return `<button type="button" class="wc${selWk[r.id]===x.k?" sel":""}" data-w="${x.k}" data-id="${r.id}" style="--j:${j}" aria-label="Rincian pace minggu ${+d[2]}/${+d[1]}, ${km(x.km)} km, ${x.n}x lari" aria-pressed="${selWk[r.id]===x.k}"><i class="${cur?"cur":hit?"hit":""}" style="--h:${(x.km/mx*80).toFixed(1)}px"></i><span>${+d[2]}/${+d[1]}</span></button>`}).join("")}</div><p class="wcn">Ketuk bar minggu untuk melihat rincian pace tiap lari</p><div class="wdet" data-id="${r.id}">${selWk[r.id]?wkPanel(r,selWk[r.id]):""}</div>`:"";
     const k="i"+r.id,op=openSet.has(k),tm=todayMenu(r);
     return `<article class="pcard acc${op?" open":""}" data-k="${k}" style="--i:${i%6}">
       <button type="button" class="tgl" aria-expanded="${op}"><span class="ph2"><span class="av"><span>${esc(r.name[0]||"?")}</span></span><span class="n">${esc(r.name)}${isMe(r)?'<span class="me">Kamu</span>':""}${r.error?' <span class="warn">· sambungkan ulang Strava</span>':""}<small>${tg?s.t:"Belum ada target"}</small></span></span>${tm?`<span class="tdy2">${tm}</span>`:""}${miniSum(r)}<span class="chv" aria-hidden="true"></span></button>
@@ -788,7 +816,7 @@ function dash(){
 }
 
 /* ---------- Kalender ---------- */
-const EVT={label:"Road Label",major:"Major",nonmajor:"Non-Major"};
+const EVT={nonmajor:"Non-Major",major:"Major Indo",cert:"Certified Course ★",label:"Road Label ★★"};
 const WARNA=["#FF5A1F","#0B0B0C","#2F6BFF","#12A67A","#E7A900","#B4379B","#8A8A8A","#D93636","#12B5C9","#8A5A34"],BLN=["Januari","Februari","Maret","April","Mei","Juni","Juli","Agustus","September","Oktober","November","Desember"],HARI=["Minggu","Senin","Selasa","Rabu","Kamis","Jumat","Sabtu"];
 let cm=null,cd=null;
 function kal(){const rows=data?[...data.rows].sort((a,b)=>a.name.localeCompare(b.name)):[],w=new Date(Date.now()+7*36e5);
