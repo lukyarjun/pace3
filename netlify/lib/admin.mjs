@@ -46,8 +46,9 @@ export function normPace(v) {
 }
 export const normKm = (v) => Math.round(Number(String(v ?? "").replace(",", ".")) * 10) / 10;
 
-// Race event (diisi coach). Jenis: label = Road Label, major = Major, nonmajor = Non-Major
-export const EVENT_TYPES = ["label", "major", "nonmajor"];
+// Race event (diisi coach). Jenis race: lihat EVENT_TYPES
+// tingkatan (bawah -> atas): nonmajor = Non-Major, major = Major Indo, cert = Certified Course (1 bintang), label = Road Label (2 bintang)
+export const EVENT_TYPES = ["nonmajor", "major", "cert", "label"];
 export const EVENT_CATS = ["5K", "10K", "HM", "FM"];
 const DEFAULT_EVENTS = [
   { id: "bfi-run", n: "BFI Run", s: "2027-05-30", e: "2027-05-30", type: "" },
